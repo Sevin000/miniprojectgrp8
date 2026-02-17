@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ComplaintProvider } from './context/ComplaintContext';
 import { Layout } from './components/Layout';
@@ -25,7 +25,12 @@ const getDashboardPath = (user: any) => {
 
 // Component to handle root path redirection
 const RootRedirect: React.FC = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div className="min-h-screen bg-bgMain flex items-center justify-center text-white">Loading...</div>;
+  }
+
   if (isAuthenticated) {
     return <Navigate to={getDashboardPath(user)} replace />;
   }
@@ -34,8 +39,12 @@ const RootRedirect: React.FC = () => {
 
 // ProtectedRoute component to handle authentication and role-based access. 
 const ProtectedRoute: React.FC<{ children?: React.ReactNode; roles?: string[] }> = ({ children, roles }) => {
-  const { user, isAuthenticated } = useAuth();
-  
+  const { user, isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div className="min-h-screen bg-bgMain flex items-center justify-center text-white">Loading...</div>;
+  }
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
@@ -52,40 +61,40 @@ const App: React.FC = () => {
   return (
     <AuthProvider>
       <ComplaintProvider>
-        <MemoryRouter>
+        <BrowserRouter>
           <Routes>
             {/* Make Login the default first page */}
             <Route path="/" element={<RootRedirect />} />
-            
+
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/landing" element={<Landing />} />
-            
+
             {/* Student Routes */}
             <Route path="/student" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
             <Route path="/new-complaint" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
             <Route path="/my-complaints" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
-            
+
             {/* Warden Routes */}
             <Route path="/warden" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
             <Route path="/warden-panel" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
-            
+
             {/* Maintenance Routes */}
             <Route path="/maintenance" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
             <Route path="/assigned-tasks" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
-            
+
             {/* Admin Routes */}
             <Route path="/admin" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
             <Route path="/admin-panel" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
             <Route path="/user-management" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
-            
+
             {/* Profile Route */}
             <Route path="/profile" element={<ProtectedRoute><div className="p-8">Profile Page (Under Construction)</div></ProtectedRoute>} />
-            
+
             {/* Fallback route */}
             <Route path="*" element={<RootRedirect />} />
           </Routes>
-        </MemoryRouter>
+        </BrowserRouter>
       </ComplaintProvider>
     </AuthProvider>
   );

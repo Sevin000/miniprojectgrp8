@@ -29,7 +29,7 @@ const importData = async () => {
         const users = [
             {
                 name: 'System Admin',
-                email: 'admin@demo.com',
+                email: 'admin@university.edu',
                 password: hashedPassword, // Manually hashed here to avoid schema pre-save hook running twice if not handled carefully, but let's trust schema hook or just format it as object and let create handle it? 
                 // Actually, User.create triggers save middleware. So I should pass raw password if I use User.create.
                 // But if I use insertMany, methods might not trigger?
@@ -38,27 +38,27 @@ const importData = async () => {
             },
             {
                 name: 'John Warden',
-                email: 'warden@demo.com',
+                email: 'warden@university.edu',
                 password: hashedPassword,
                 role: 'Warden'
             },
             {
                 name: 'Mike Maintenance',
-                email: 'staff@demo.com',
+                email: 'staff@university.edu',
                 password: hashedPassword,
                 role: 'Maintenance',
                 maintenanceDetails: { skill: 'Electrical', phone: '9876543210' }
             },
             {
                 name: 'Steve Plumber',
-                email: 'plumber@demo.com',
+                email: 'plumber@university.edu',
                 password: hashedPassword,
                 role: 'Maintenance',
                 maintenanceDetails: { skill: 'Plumbing', phone: '9876543211' }
             },
             {
                 name: 'Alex Student',
-                email: 'student@demo.com',
+                email: 'student@university.edu',
                 password: hashedPassword,
                 role: 'Student',
                 studentDetails: { registerNumber: 'RA2111001', block: 'C-Block', room: '302' }

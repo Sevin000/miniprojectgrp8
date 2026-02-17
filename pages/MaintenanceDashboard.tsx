@@ -14,7 +14,7 @@ export const MaintenanceDashboard: React.FC = () => {
 
   // Critical Filter: Only show complaints assigned to the current user
   const myTasks = complaints.filter(c => c.assignedStaff === user?.name);
-  
+
   const stats = {
     assigned: myTasks.filter(c => c.status === 'Assigned').length,
     inProgress: myTasks.filter(c => c.status === 'In Progress').length,
@@ -23,7 +23,7 @@ export const MaintenanceDashboard: React.FC = () => {
 
   const handleUpdateStatus = (status: Status) => {
     if (selectedTask) {
-      updateComplaintStatus(selectedTask.id, status, workNote, user?.name || 'Mike Staff');
+      updateComplaintStatus(selectedTask.id, status, workNote, user?.name || '');
       setWorkNote('');
       setSelectedTask(null);
     }
@@ -33,7 +33,7 @@ export const MaintenanceDashboard: React.FC = () => {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold mb-1">Maintenance Dashboard</h1>
-        <p className="text-secondary text-sm">Task queue for <span className="text-primaryAccent font-bold">{user?.name}</span> ({user?.skill} Specialist)</p>
+        <p className="text-secondary text-sm">Task queue for <span className="text-primaryAccent font-bold">{user?.name}</span> ({user?.maintenanceDetails?.skill || 'General'} Specialist)</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -66,8 +66,8 @@ export const MaintenanceDashboard: React.FC = () => {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 text-sm font-bold text-secondary">
-                       <MapPin size={14} className="text-tertiary" />
-                       {t.block}, {t.room}
+                      <MapPin size={14} className="text-tertiary" />
+                      {t.block}, {t.room}
                     </div>
                   </td>
                   <td className="px-6 py-4"><PriorityBadge priority={t.priority} /></td>
@@ -82,7 +82,7 @@ export const MaintenanceDashboard: React.FC = () => {
               {myTasks.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-6 py-16 text-center text-tertiary italic text-sm">
-                     You currently have no assigned tasks. Rest and recharge!
+                    You currently have no assigned tasks. Rest and recharge!
                   </td>
                 </tr>
               )}
@@ -91,9 +91,9 @@ export const MaintenanceDashboard: React.FC = () => {
         </div>
       </Card>
 
-      <Modal 
-        isOpen={!!selectedTask} 
-        onClose={() => setSelectedTask(null)} 
+      <Modal
+        isOpen={!!selectedTask}
+        onClose={() => setSelectedTask(null)}
         title={`Work Order Control: ${selectedTask?.id}`}
       >
         {selectedTask && (
@@ -117,7 +117,7 @@ export const MaintenanceDashboard: React.FC = () => {
               <label className="text-[10px] font-black text-tertiary uppercase tracking-[0.2em] flex items-center gap-2">
                 <MessageSquare size={14} /> Completion Notes / Activity Log
               </label>
-              <textarea 
+              <textarea
                 className="w-full bg-elevated border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primaryAccent h-28 leading-relaxed"
                 placeholder="Briefly describe the work done or current status..."
                 value={workNote}
@@ -138,7 +138,7 @@ export const MaintenanceDashboard: React.FC = () => {
               )}
               <Button variant="ghost" fullWidth onClick={() => setSelectedTask(null)} className="text-[11px] font-bold uppercase">Discard</Button>
             </div>
-            
+
             <div className="flex items-center gap-3 text-[10px] text-amber-500 bg-amber-500/5 p-4 rounded-xl border border-amber-500/10">
               <AlertTriangle size={16} className="shrink-0" />
               <p className="leading-relaxed">Safety Protocol: Ensure all power sources are isolated before work. Log all component replacements in the notes.</p>

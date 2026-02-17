@@ -190,22 +190,43 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
     block: user?.block || 'C-Block'
   });
 
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (data.category === 'Other' && !data.description.trim()) {
+      setError('Description is required for category "Other"');
+      return;
+    }
+    setError('');
+    onSubmit(data);
+  };
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Register New Complaint">
-      <form onSubmit={(e) => { e.preventDefault(); onSubmit(data); }} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <Input label="Room Number" value={data.room} readOnly disabled className="opacity-40" />
           <Input label="Block" value={data.block} readOnly disabled className="opacity-40" />
         </div>
-        <Select label="Category" value={data.category} onChange={e => setData({ ...data, category: e.target.value })}>
+        <Select label="Category" value={data.category} onChange={e => {
+          setData({ ...data, category: e.target.value });
+          setError('');
+        }}>
           <option>Electrical</option>
           <option>Plumbing</option>
-          <option>Carpentry</option>
           <option>Cleaning</option>
+          <option>Canteen</option>
           <option>Internet/Network</option>
-          <option>Other</option>
+          <option>Other (Personal Affairs)</option>
         </Select>
-        <Input label="Complaint Title" placeholder="e.g., Light flickering, leaking tap" value={data.title} onChange={e => setData({ ...data, title: e.target.value })} required />
+        <Input
+          label="Complaint Title"
+          placeholder="e.g., Light flickering, leaking tap"
+          value={data.title}
+          onChange={e => setData({ ...data, title: e.target.value })}
+          required
+        />
         <Select label="Priority" value={data.priority} onChange={e => setData({ ...data, priority: e.target.value as Priority })}>
           <option value="Low">Low</option>
           <option value="Medium">Medium</option>
@@ -213,14 +234,20 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
           <option value="Urgent">Urgent (Immediate attention)</option>
         </Select>
         <div className="w-full">
-          <label className="block text-xs font-bold text-tertiary uppercase tracking-widest mb-2 ml-1">Issue Context</label>
+          <label className="block text-xs font-bold text-tertiary uppercase tracking-widest mb-2 ml-1">
+            Issue Context {data.category.includes('Other') && <span className="text-primaryAccent">*</span>}
+          </label>
           <textarea
-            className="w-full bg-elevated border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primaryAccent h-32 text-sm leading-relaxed"
-            placeholder="Please provide details about the issue..."
+            className={`w-full bg-elevated border ${error ? 'border-primaryAccent' : 'border-white/10'} rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primaryAccent h-32 text-sm leading-relaxed`}
+            placeholder={data.category.includes('Other') ? "REQUIRED: Please provide details about your personal affairs or other issues..." : "Please provide details about the issue..."}
             value={data.description}
-            onChange={e => setData({ ...data, description: e.target.value })}
-            required
+            onChange={e => {
+              setData({ ...data, description: e.target.value });
+              if (error) setError('');
+            }}
+            required={data.category.includes('Other')}
           />
+          {error && <p className="text-primaryAccent text-xs mt-1 ml-1">{error}</p>}
         </div>
         <div className="mt-6 pt-6 border-t border-white/5">
           <Button fullWidth type="submit" className="py-3 shadow-gold">Submit Complaint</Button>

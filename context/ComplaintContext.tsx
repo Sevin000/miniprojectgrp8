@@ -1,135 +1,110 @@
-
-import React, { createContext, useContext, useState } from 'react';
-import { Complaint, Status, Priority, TimelineEvent } from '../types';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { Complaint, Status, TimelineEvent } from '../types';
+import api from '../src/api/axios';
+import { useAuth } from './AuthContext';
 
 interface ComplaintContextType {
   complaints: Complaint[];
-  addComplaint: (data: Partial<Complaint>) => void;
-  updateComplaintStatus: (id: string, status: Status, note: string, updatedBy: string) => void;
-  assignStaff: (id: string, staffName: string, wardenName: string) => void;
+  loading: boolean;
+  error: string | null;
+  fetchComplaints: () => Promise<void>;
+  addComplaint: (data: Partial<Complaint>) => Promise<void>;
+  updateComplaintStatus: (id: string, status: Status, note: string, updatedBy: string) => Promise<void>;
+  assignStaff: (id: string, staffName: string, wardenName: string, staffId: string) => Promise<void>;
+  resolveComplaint: (id: string) => Promise<void>;
 }
 
 const ComplaintContext = createContext<ComplaintContextType | undefined>(undefined);
 
-const MOCK_COMPLAINTS: Complaint[] = [
-  {
-    id: 'CMP-1001',
-    studentId: 'student-1',
-    studentName: 'Alex Student',
-    room: '302',
-    block: 'C-Block',
-    category: 'Electrical',
-    title: 'Ceiling Fan Not Working',
-    description: 'The regulator is working but the fan is making noise and spinning slowly.',
-    priority: 'Medium',
-    status: 'In Progress',
-    assignedStaff: 'Mike Maintenance',
-    assignedWarden: 'John Warden',
-    createdAt: '2023-11-20T10:00:00Z',
-    updatedAt: '2023-11-21T09:00:00Z',
-    timeline: [
-      { id: '1', status: 'Pending', updatedBy: 'Alex Student', date: '2023-11-20T10:00:00Z', note: 'Complaint submitted' },
-      { id: '2', status: 'Assigned', updatedBy: 'John Warden', date: '2023-11-20T14:00:00Z', note: 'Task Assigned to Mike Maintenance (Electrical Specialist)' },
-      { id: '3', status: 'In Progress', updatedBy: 'Mike Maintenance', date: '2023-11-21T09:00:00Z', note: 'Checking the motor capacitor.' },
-    ]
-  },
-  {
-    id: 'CMP-1002',
-    studentId: 'student-1',
-    studentName: 'Alex Student',
-    room: '302',
-    block: 'C-Block',
-    category: 'Plumbing',
-    title: 'Tap Leakage in Bathroom',
-    description: 'The tap in the attached bathroom is leaking continuously.',
-    priority: 'Low',
-    status: 'Pending',
-    createdAt: '2023-11-22T08:30:00Z',
-    updatedAt: '2023-11-22T08:30:00Z',
-    timeline: [
-      { id: 't1', status: 'Pending', updatedBy: 'Alex Student', date: '2023-11-22T08:30:00Z', note: 'Complaint submitted' },
-    ]
-  }
-];
-
 export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [complaints, setComplaints] = useState<Complaint[]>(MOCK_COMPLAINTS);
+  const { user, isAuthenticated } = useAuth();
+  const [complaints, setComplaints] = useState<Complaint[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const addComplaint = (data: Partial<Complaint>) => {
-    const newComplaint: Complaint = {
-      id: `CMP-${Math.floor(1000 + Math.random() * 9000)}`,
-      studentId: data.studentId || 'student-1',
-      studentName: data.studentName || 'Alex Student',
-      room: data.room || 'N/A',
-      block: data.block || 'N/A',
-      category: data.category || 'General',
-      title: data.title || 'Untitled',
-      description: data.description || '',
-      priority: data.priority || 'Medium',
-      status: 'Pending',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      timeline: [
-        { 
-          id: Math.random().toString(), 
-          status: 'Pending', 
-          updatedBy: data.studentName || 'Alex Student', 
-          date: new Date().toISOString(), 
-          note: 'Complaint submitted' 
-        }
-      ],
-      ...data
-    } as Complaint;
+  const fetchComplaints = useCallback(async () => {
+    if (!isAuthenticated || !user) return;
 
-    setComplaints(prev => [newComplaint, ...prev]);
+    setLoading(true);
+    try {
+      let endpoint = '/complaints';
+
+      if (user.role === 'Student') {
+        endpoint = '/complaints/my';
+      } else if (user.role === 'Maintenance') {
+        endpoint = '/complaints/assigned';
+      }
+      // Warden and Admin use /complaints (default)
+
+      const res = await api.get(endpoint);
+      setComplaints(res.data);
+      setError(null);
+    } catch (err: any) {
+      console.error("Failed to fetch complaints:", err);
+      setError(err.response?.data?.message || "Failed to load complaints");
+    } finally {
+      setLoading(false);
+    }
+  }, [user, isAuthenticated]);
+
+  useEffect(() => {
+    fetchComplaints();
+  }, [fetchComplaints]);
+
+  const addComplaint = async (data: Partial<Complaint>) => {
+    setLoading(true);
+    try {
+      await api.post('/complaints', data);
+      await fetchComplaints(); // Refresh list
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Failed to create complaint");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const updateComplaintStatus = (id: string, status: Status, note: string, updatedBy: string) => {
-    setComplaints(prev => prev.map(c => {
-      if (c.id === id) {
-        const newEvent: TimelineEvent = {
-          id: Math.random().toString(),
-          status,
-          updatedBy,
-          date: new Date().toISOString(),
-          note
-        };
-        return {
-          ...c,
-          status,
-          updatedAt: new Date().toISOString(),
-          timeline: [...c.timeline, newEvent]
-        };
-      }
-      return c;
-    }));
+  const updateComplaintStatus = async (id: string, status: Status, note: string, updatedBy: string) => {
+    try {
+      await api.put(`/complaints/update-status/${id}`, { status, note });
+      await fetchComplaints();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Failed to update status");
+      throw err;
+    }
   };
 
-  const assignStaff = (id: string, staffName: string, wardenName: string) => {
-    setComplaints(prev => prev.map(c => {
-      if (c.id === id) {
-        const newEvent: TimelineEvent = {
-          id: Math.random().toString(),
-          status: 'Assigned',
-          updatedBy: wardenName,
-          date: new Date().toISOString(),
-          note: `Task Assigned to ${staffName} by ${wardenName}.`
-        };
-        return {
-          ...c,
-          status: 'Assigned',
-          assignedStaff: staffName,
-          assignedWarden: wardenName,
-          updatedAt: new Date().toISOString(),
-          timeline: [...c.timeline, newEvent]
-        };
-      }
-      return c;
-    }));
+  const assignStaff = async (id: string, staffName: string, wardenName: string, staffId: string) => {
+    try {
+      await api.put(`/complaints/assign/${id}`, { staffId });
+      await fetchComplaints();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Failed to assign staff");
+      throw err;
+    }
+  };
+
+  const resolveComplaint = async (id: string) => {
+    try {
+      await api.put(`/complaints/resolve/${id}`);
+      await fetchComplaints();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Failed to resolve complaint");
+      throw err;
+    }
   };
 
   return (
-    <ComplaintContext.Provider value={{ complaints, addComplaint, updateComplaintStatus, assignStaff }}>
+    <ComplaintContext.Provider value={{
+      complaints,
+      loading,
+      error,
+      fetchComplaints,
+      addComplaint,
+      updateComplaintStatus,
+      assignStaff,
+      resolveComplaint
+    }}>
       {children}
     </ComplaintContext.Provider>
   );

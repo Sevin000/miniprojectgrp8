@@ -30,7 +30,15 @@ const userSchema = new mongoose.Schema({
         phone: String
     }
 }, {
-    timestamps: true
+    timestamps: true,
+    toJSON: {
+        virtuals: true,
+        versionKey: false,
+        transform: function (doc, ret) {
+            ret.id = ret._id;
+            delete ret._id;
+        }
+    }
 });
 
 // Encrypt password using bcrypt
