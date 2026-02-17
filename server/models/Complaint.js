@@ -12,7 +12,7 @@ const complaintSchema = new mongoose.Schema({
     category: {
         type: String,
         required: [true, 'Please select a category'],
-        enum: ['Electrical', 'Plumbing', 'Carpentry', 'Cleaning', 'Internet/Network', 'Other']
+        enum: ['Electrical', 'Plumbing', 'Cleaning', 'Canteen', 'Internet/Network', 'Other (Personal Affairs)']
     },
     priority: {
         type: String,
@@ -55,7 +55,15 @@ const complaintSchema = new mongoose.Schema({
         }
     }]
 }, {
-    timestamps: true
+    timestamps: true,
+    toJSON: {
+        virtuals: true,
+        versionKey: false,
+        transform: function (doc, ret) {
+            ret.id = ret._id;
+            delete ret._id;
+        }
+    }
 });
 
 module.exports = mongoose.model('Complaint', complaintSchema);

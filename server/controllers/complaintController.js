@@ -8,7 +8,11 @@ const createComplaint = async (req, res) => {
     const { title, description, category, priority, room, block } = req.body;
 
     if (!title || !description || !category || !room || !block) {
-        return res.status(400).json({ message: 'Please add all fields' });
+        return res.status(400).json({ message: 'Please add all required fields' });
+    }
+
+    if (category.includes('Other') && description.trim().length < 10) {
+        return res.status(400).json({ message: 'Please provide a detailed description for category "Other"' });
     }
 
     const complaint = await Complaint.create({
