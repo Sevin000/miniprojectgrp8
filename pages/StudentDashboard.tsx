@@ -24,7 +24,7 @@ export const StudentDashboard: React.FC = () => {
   };
 
   const handleRowClick = (complaint: Complaint) => {
-    setSelectedComplaint(complaint);
+    setSelectedComplaint(complaint)
     setIsModalOpen(true);
   };
 
@@ -41,7 +41,7 @@ export const StudentDashboard: React.FC = () => {
         </Button>
       </div>
 
-      <motion.div 
+      <motion.div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -74,8 +74,8 @@ export const StudentDashboard: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {studentComplaints.map((c) => (
-                  <tr 
-                    key={c.id} 
+                  <tr
+                    key={c.id}
                     className="hover:bg-white/[0.02] cursor-pointer transition-colors"
                     onClick={() => handleRowClick(c)}
                   >
@@ -133,9 +133,9 @@ export const StudentDashboard: React.FC = () => {
         </div>
       </div>
 
-      <NewComplaintModal 
-        isOpen={isNewModalOpen} 
-        onClose={() => setIsNewModalOpen(false)} 
+      <NewComplaintModal
+        isOpen={isNewModalOpen}
+        onClose={() => setIsNewModalOpen(false)}
         user={user}
         onSubmit={(data) => {
           addComplaint(data);
@@ -143,9 +143,9 @@ export const StudentDashboard: React.FC = () => {
         }}
       />
 
-      <Modal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
         title={`Resolution Timeline - ${selectedComplaint?.id}`}
       >
         {selectedComplaint && (
@@ -154,7 +154,7 @@ export const StudentDashboard: React.FC = () => {
               <h4 className="text-xl font-bold">{selectedComplaint.title}</h4>
               <p className="text-secondary text-sm leading-relaxed">{selectedComplaint.description}</p>
             </div>
-            
+
             <div className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
               <h5 className="text-xs font-bold mb-6 uppercase tracking-widest text-tertiary flex items-center gap-2">
                 <Clock size={14} /> Update History
@@ -197,7 +197,7 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
           <Input label="Room Number" value={data.room} readOnly disabled className="opacity-40" />
           <Input label="Block" value={data.block} readOnly disabled className="opacity-40" />
         </div>
-        <Select label="Category" value={data.category} onChange={e => setData({...data, category: e.target.value})}>
+        <Select label="Category" value={data.category} onChange={e => setData({ ...data, category: e.target.value })}>
           <option>Electrical</option>
           <option>Plumbing</option>
           <option>Carpentry</option>
@@ -205,8 +205,8 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
           <option>Internet/Network</option>
           <option>Other</option>
         </Select>
-        <Input label="Complaint Title" placeholder="e.g., Light flickering, leaking tap" value={data.title} onChange={e => setData({...data, title: e.target.value})} required />
-        <Select label="Priority" value={data.priority} onChange={e => setData({...data, priority: e.target.value as Priority})}>
+        <Input label="Complaint Title" placeholder="e.g., Light flickering, leaking tap" value={data.title} onChange={e => setData({ ...data, title: e.target.value })} required />
+        <Select label="Priority" value={data.priority} onChange={e => setData({ ...data, priority: e.target.value as Priority })}>
           <option value="Low">Low</option>
           <option value="Medium">Medium</option>
           <option value="High">High</option>
@@ -214,11 +214,11 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
         </Select>
         <div className="w-full">
           <label className="block text-xs font-bold text-tertiary uppercase tracking-widest mb-2 ml-1">Issue Context</label>
-          <textarea 
+          <textarea
             className="w-full bg-elevated border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primaryAccent h-32 text-sm leading-relaxed"
             placeholder="Please provide details about the issue..."
             value={data.description}
-            onChange={e => setData({...data, description: e.target.value})}
+            onChange={e => setData({ ...data, description: e.target.value })}
             required
           />
         </div>
