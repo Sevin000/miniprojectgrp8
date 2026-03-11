@@ -12,6 +12,7 @@ interface ComplaintContextType {
   updateComplaintStatus: (id: string, status: Status, note: string, updatedBy: string) => Promise<void>;
   assignStaff: (id: string, staffName: string, wardenName: string, staffId: string) => Promise<void>;
   resolveComplaint: (id: string) => Promise<void>;
+  editComplaint: (id: string, data: Partial<Complaint>) => Promise<void>;
 }
 
 const ComplaintContext = createContext<ComplaintContextType | undefined>(undefined);
@@ -27,16 +28,8 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     setLoading(true);
     try {
-      let endpoint = '/complaints';
-
-      if (user.role === 'Student') {
-        endpoint = '/complaints/my';
-      } else if (user.role === 'Maintenance') {
-        endpoint = '/complaints/assigned';
-      }
-      // Warden and Admin use /complaints (default)
-
-      const res = await api.get(endpoint);
+      // Warden uses /complaints
+      const res = await api.get('/complaints');
       setComplaints(res.data);
       setError(null);
     } catch (err: any) {
@@ -94,6 +87,16 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
+  const editComplaint = async (id: string, data: Partial<Complaint>) => {
+    try {
+      await api.put(`/complaints/${id}`, data);
+      await fetchComplaints();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Failed to edit complaint");
+      throw err;
+    }
+  };
+
   return (
     <ComplaintContext.Provider value={{
       complaints,
@@ -103,7 +106,8 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       addComplaint,
       updateComplaintStatus,
       assignStaff,
-      resolveComplaint
+      resolveComplaint,
+      editComplaint
     }}>
       {children}
     </ComplaintContext.Provider>

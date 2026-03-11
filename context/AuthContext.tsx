@@ -48,8 +48,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const res = await api.post('/auth/login', { email, password });
       const userData = res.data;
-      setUser(userData);
-      localStorage.setItem('hcms_user', JSON.stringify(userData));
+      // Ensure id exists (handle _id from backend)
+      const formattedUser = {
+        ...userData,
+        id: userData.id || userData._id
+      };
+      setUser(formattedUser);
+      localStorage.setItem('hcms_user', JSON.stringify(formattedUser));
     } catch (err: any) {
       setError(err.response?.data?.message || 'Login failed');
       throw err;
@@ -61,8 +66,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const res = await api.post('/auth/register', userData);
       const newUserData = res.data;
-      setUser(newUserData);
-      localStorage.setItem('hcms_user', JSON.stringify(newUserData));
+      // Ensure id exists
+      const formattedUser = {
+        ...newUserData,
+        id: newUserData.id || newUserData._id
+      };
+      setUser(formattedUser);
+      localStorage.setItem('hcms_user', JSON.stringify(formattedUser));
     } catch (err: any) {
       setError(err.response?.data?.message || 'Registration failed');
       throw err;

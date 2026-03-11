@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button, Input } from '../components/UI';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Shield, User, Hammer, Settings } from 'lucide-react';
 
 export const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -14,10 +15,12 @@ export const Login: React.FC = () => {
   // Session logic: If user is already logged in, skip login and go to dashboard
   useEffect(() => {
     if (isAuthenticated && user) {
-      const path = user.role === 'Admin' ? '/admin' :
-        user.role === 'Warden' ? '/warden' :
-          user.role === 'Maintenance' ? '/maintenance' : '/student';
-      navigate(path, { replace: true });
+      if (user.role === 'Warden') {
+        navigate('/warden', { replace: true });
+      } else {
+        // Log out or redirect to some error page if not a warden
+        navigate('/login', { replace: true });
+      }
     }
   }, [isAuthenticated, user, navigate]);
 
@@ -26,7 +29,6 @@ export const Login: React.FC = () => {
     setIsSubmitting(true);
     try {
       await login(email, password);
-      // Navigation is handled by useEffect above after state update
     } catch (err) {
       console.error(err);
       setIsSubmitting(false);
@@ -53,10 +55,10 @@ export const Login: React.FC = () => {
             className="mb-8"
           >
             <div className="w-16 h-16 rounded-2xl bg-primaryAccent flex items-center justify-center mb-6">
-              <span className="text-3xl font-black text-bgMain">H</span>
+              <span className="text-3xl font-black text-bgMain">W</span>
             </div>
-            <h1 className="text-4xl font-bold mb-4">HCMS Platform</h1>
-            <p className="text-secondary text-lg">Digital grievance redressal platform for smart student housing.</p>
+            <h1 className="text-4xl font-bold mb-4">Warden Portal</h1>
+            <p className="text-secondary text-lg">Official management interface for hostel operations.</p>
           </motion.div>
         </div>
       </div>
@@ -69,8 +71,13 @@ export const Login: React.FC = () => {
           className="w-full max-w-md"
         >
           <div className="mb-8 text-center md:text-left">
-            <h2 className="text-3xl font-bold mb-2">Sign In</h2>
-            <p className="text-secondary text-sm">Enter your credentials to continue</p>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-primaryAccent/10 text-primaryAccent">
+                <Shield size={24} />
+              </div>
+              <h2 className="text-3xl font-bold">Warden Login</h2>
+            </div>
+            <p className="text-secondary text-sm">Secure access to the HCMS infrastructure.</p>
           </div>
 
           {error && (
@@ -83,7 +90,7 @@ export const Login: React.FC = () => {
             <Input
               label="Email Address"
               type="email"
-              placeholder="name@university.edu"
+              placeholder="warden@university.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -97,13 +104,13 @@ export const Login: React.FC = () => {
               required
             />
             <Button fullWidth type="submit" className="py-3 shadow-gold font-bold" disabled={isSubmitting}>
-              {isSubmitting ? 'Signing In...' : 'Sign In to Platform'}
+              {isSubmitting ? 'Signing In...' : 'Sign In to Portal'}
             </Button>
           </form>
 
           <div className="mt-6 text-center text-sm">
             <span className="text-secondary">Don't have an account? </span>
-            <Link to="/register" className="text-primaryAccent hover:underline font-semibold">Create an account</Link>
+            <Link to="/register" className="text-primaryAccent hover:underline font-semibold">Create account</Link>
           </div>
         </motion.div>
       </div>
