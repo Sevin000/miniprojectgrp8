@@ -1,23 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button, Input } from '../components/UI';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { User } from 'lucide-react';
 
 export const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login, user, isAuthenticated, error } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Session logic: If user is already logged in, skip login and go to dashboard
   useEffect(() => {
     if (isAuthenticated && user) {
-      const path = user.role === 'Admin' ? '/admin' :
-        user.role === 'Warden' ? '/warden' :
-          user.role === 'Maintenance' ? '/maintenance' : '/student';
-      navigate(path, { replace: true });
+      navigate('/student', { replace: true });
     }
   }, [isAuthenticated, user, navigate]);
 
@@ -69,8 +68,13 @@ export const Login: React.FC = () => {
           className="w-full max-w-md"
         >
           <div className="mb-8 text-center md:text-left">
-            <h2 className="text-3xl font-bold mb-2">Sign In</h2>
-            <p className="text-secondary text-sm">Enter your credentials to continue</p>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-primaryAccent/10 text-primaryAccent">
+                <User size={24} />
+              </div>
+              <h2 className="text-3xl font-bold">Student Login</h2>
+            </div>
+            <p className="text-secondary text-sm">Secure access to the HCMS infrastructure.</p>
           </div>
 
           {error && (

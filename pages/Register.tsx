@@ -9,7 +9,6 @@ export const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register, error } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [role, setRole] = useState<'Student' | 'Warden' | 'Maintenance' | 'Admin'>('Student');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -27,32 +26,21 @@ export const Register: React.FC = () => {
     setIsSubmitting(true);
 
     // Format data for backend
-    let payload: any = {
+    const payload = {
       name: formData.name,
       email: formData.email,
       password: formData.password,
-      role: role,
-    };
-
-    if (role === 'Student') {
-      payload.studentDetails = {
+      role: 'Student',
+      studentDetails: {
         registerNumber: formData.registerNumber,
         block: formData.block,
         room: formData.room
-      };
-    } else if (role === 'Maintenance') {
-      payload.maintenanceDetails = {
-        skill: formData.skill,
-        phone: formData.phone
-      };
-    }
+      }
+    };
 
     try {
       await register(payload);
-      const dashboardPath = role === 'Admin' ? '/admin' :
-        role === 'Warden' ? '/warden' :
-          role === 'Maintenance' ? '/maintenance' : '/student';
-      navigate(dashboardPath, { replace: true });
+      navigate('/student', { replace: true });
     } catch (err) {
       console.error(err);
       setIsSubmitting(false);
@@ -82,18 +70,6 @@ export const Register: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="md:col-span-2">
-              <Select
-                label="Registering As"
-                required
-                value={role}
-                onChange={e => setRole(e.target.value as any)}
-              >
-                <option value="Student">Student</option>
-                <option value="Maintenance">Maintenance Staff</option>
-              </Select>
-            </div>
-
             <Input
               label="Full Name"
               placeholder="John Doe"
@@ -111,64 +87,34 @@ export const Register: React.FC = () => {
               onChange={e => setFormData({ ...formData, email: e.target.value })}
             />
 
-            {role === 'Student' && (
-              <>
-                <Input
-                  label="Register Number"
-                  placeholder="RA21..."
-                  required
-                  value={formData.registerNumber}
-                  onChange={e => setFormData({ ...formData, registerNumber: e.target.value })}
-                />
-                <Select
-                  label="Hostel Block"
-                  required
-                  value={formData.block}
-                  onChange={e => setFormData({ ...formData, block: e.target.value })}
-                >
-                  <option value="">Select Block</option>
-                  <option value="A">A-Block</option>
-                  <option value="B">B-Block</option>
-                  <option value="C">C-Block</option>
-                  <option value="D">D-Block</option>
-                </Select>
-                <div className="md:col-span-2">
-                  <Input
-                    label="Room Number"
-                    placeholder="302"
-                    required
-                    value={formData.room}
-                    onChange={e => setFormData({ ...formData, room: e.target.value })}
-                  />
-                </div>
-              </>
-            )}
-
-            {role === 'Maintenance' && (
-              <>
-                <Input
-                  label="Phone Number"
-                  placeholder="+91 98765 43210"
-                  required
-                  value={formData.phone}
-                  onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                />
-                <Select
-                  label="Specialization"
-                  required
-                  value={formData.skill}
-                  onChange={e => setFormData({ ...formData, skill: e.target.value })}
-                >
-                  <option value="">Select Skill</option>
-                  <option value="Electrical">Electrical</option>
-                  <option value="Plumbing">Plumbing</option>
-                  <option value="Carpentry">Carpentry</option>
-                  <option value="Cleaning">Cleaning</option>
-                  <option value="Appliances">Appliances</option>
-                  <option value="Other">Other</option>
-                </Select>
-              </>
-            )}
+            <Input
+              label="Register Number"
+              placeholder="RA21..."
+              required
+              value={formData.registerNumber}
+              onChange={e => setFormData({ ...formData, registerNumber: e.target.value })}
+            />
+            <Select
+              label="Hostel Block"
+              required
+              value={formData.block}
+              onChange={e => setFormData({ ...formData, block: e.target.value })}
+            >
+              <option value="">Select Block</option>
+              <option value="A">A-Block</option>
+              <option value="B">B-Block</option>
+              <option value="C">C-Block</option>
+              <option value="D">D-Block</option>
+            </Select>
+            <div className="md:col-span-2">
+              <Input
+                label="Room Number"
+                placeholder="302"
+                required
+                value={formData.room}
+                onChange={e => setFormData({ ...formData, room: e.target.value })}
+              />
+            </div>
 
             <div className="md:col-span-2">
               <Input

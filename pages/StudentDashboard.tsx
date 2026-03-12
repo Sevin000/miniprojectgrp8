@@ -15,7 +15,11 @@ export const StudentDashboard: React.FC = () => {
   const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
 
-  const studentComplaints = complaints.filter(c => c.studentId === user?.id);
+  const studentComplaints = complaints.filter(c => {
+    // Backend uses 'student' field (populated or ID), let's check both
+    const studentId = typeof c.student === 'object' ? (c.student as any).id || (c.student as any)._id : c.student;
+    return studentId === user?.id;
+  });
   const stats = {
     total: studentComplaints.length,
     pending: studentComplaints.filter(c => c.status === 'Pending').length,
@@ -88,7 +92,9 @@ export const StudentDashboard: React.FC = () => {
                       {c.assignedStaff ? (
                         <div className="flex items-center gap-2">
                           <UserCheck size={14} className="text-status-assigned" />
-                          <span className="text-sm font-medium text-status-assigned">{c.assignedStaff}</span>
+                          <span className="text-sm font-medium text-status-assigned">
+                            {typeof c.assignedStaff === 'object' ? (c.assignedStaff as any).name : c.assignedStaff}
+                          </span>
                         </div>
                       ) : (
                         <span className="text-sm text-tertiary italic">Not assigned yet</span>
@@ -116,7 +122,7 @@ export const StudentDashboard: React.FC = () => {
               <h3 className="font-bold mb-1 text-white">{c.title}</h3>
               {c.assignedStaff && (
                 <div className="mb-3 text-[10px] uppercase font-bold text-status-assigned flex items-center gap-1.5">
-                  <UserCheck size={12} /> Assigned to: {c.assignedStaff}
+                  <UserCheck size={12} /> Assigned to: {typeof c.assignedStaff === 'object' ? (c.assignedStaff as any).name : c.assignedStaff}
                 </div>
               )}
               <div className="flex items-center justify-between pt-3 border-t border-white/5">

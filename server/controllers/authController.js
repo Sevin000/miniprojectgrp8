@@ -13,7 +13,7 @@ const generateToken = (id) => {
 // @route   POST /api/auth/register
 // @access  Public
 const registerUser = async (req, res) => {
-    const { name, email, password, role, studentDetails, maintenanceDetails } = req.body;
+    const { name, email, password, studentDetails } = req.body;
 
     if (!name || !email || !password) {
         return res.status(400).json({ message: 'Please add all fields' });
@@ -31,9 +31,8 @@ const registerUser = async (req, res) => {
         name,
         email,
         password,
-        role,
-        studentDetails,
-        maintenanceDetails
+        role: 'Student',
+        studentDetails
     });
 
     if (user) {
@@ -65,7 +64,6 @@ const loginUser = async (req, res) => {
             email: user.email,
             role: user.role,
             studentDetails: user.studentDetails,
-            maintenanceDetails: user.maintenanceDetails,
             token: generateToken(user._id),
         });
     } else {
@@ -85,7 +83,6 @@ const getMe = async (req, res) => {
         email: user.email,
         role: user.role,
         studentDetails: user.studentDetails,
-        maintenanceDetails: user.maintenanceDetails,
     });
 };
 

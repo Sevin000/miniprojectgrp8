@@ -17,17 +17,13 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['Student', 'Warden', 'Maintenance', 'Admin'],
+        enum: ['Student'],
         default: 'Student'
     },
     studentDetails: {
         registerNumber: String,
         block: String,
         room: String
-    },
-    maintenanceDetails: {
-        skill: String,
-        phone: String
     }
 }, {
     timestamps: true,
