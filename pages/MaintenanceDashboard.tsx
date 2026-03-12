@@ -12,8 +12,9 @@ export const MaintenanceDashboard: React.FC = () => {
   const [selectedTask, setSelectedTask] = useState<Complaint | null>(null);
   const [workNote, setWorkNote] = useState('');
 
-  // Critical Filter: Only show complaints assigned to the current user
-  const myTasks = complaints.filter(c => c.assignedStaff === user?.name);
+  // Maintenance staff only receive their assigned tasks from the server, 
+  // so we can use the complaints array directly.
+  const myTasks = complaints;
 
   const stats = {
     assigned: myTasks.filter(c => c.status === 'Assigned').length,
@@ -62,7 +63,12 @@ export const MaintenanceDashboard: React.FC = () => {
                 <tr key={t.id} className="hover:bg-white/[0.02] group">
                   <td className="px-6 py-4">
                     <div className="font-bold text-white group-hover:text-primaryAccent transition-colors">{t.title}</div>
-                    <div className="text-[10px] text-tertiary font-mono uppercase mt-1">{t.id} • {t.category}</div>
+                    <div className="text-[10px] text-tertiary font-mono uppercase mt-1">
+                      {t.id} • {t.category}
+                    </div>
+                    <div className="text-[10px] text-primaryAccent/70 font-bold uppercase mt-0.5">
+                      Student: {t.studentName || 'Unknown'}
+                    </div>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 text-sm font-bold text-secondary">
@@ -125,18 +131,55 @@ export const MaintenanceDashboard: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              {selectedTask.status === 'Assigned' && (
-                <Button fullWidth onClick={() => handleUpdateStatus('In Progress')} className="py-3 font-black text-[11px] uppercase tracking-widest shadow-gold">
-                  Initialize Repair
-                </Button>
+            <div className="flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-3">
+                {/* Stage 1: Initial Start */}
+                {selectedTask.status === 'Assigned' && (
+                  <Button fullWidth onClick={() => handleUpdateStatus('In Progress')} className="py-3 font-black text-[11px] uppercase tracking-widest shadow-gold">
+                    Initialize Repair
+                  </Button>
+                )}
+
+                {/* Stage 2: Resuming or Completing from Pending */}
+                {selectedTask.status === 'Pending' && (
+                  <>
+                    <Button fullWidth onClick={() => handleUpdateStatus('In Progress')} className="py-3 font-black text-[11px] uppercase tracking-widest shadow-gold" disabled={!workNote.trim()}>
+                      Resume Repair
+                    </Button>
+                    <Button fullWidth onClick={() => handleUpdateStatus('Completed')} className="py-3 bg-status-completed text-bgMain font-black text-[11px] uppercase tracking-widest shadow-lg" disabled={!workNote.trim()}>
+                      Submit Completion
+                    </Button>
+                  </>
+                )}
+
+                {/* Stage 3: Standard Progress Updates */}
+                {selectedTask.status === 'In Progress' && (
+                  <Button fullWidth onClick={() => handleUpdateStatus('Completed')} className="py-3 bg-status-completed text-bgMain border-0 font-black text-[11px] uppercase tracking-widest hover:scale-[1.02] shadow-lg" disabled={!workNote.trim()}>
+                    Submit Completion
+                  </Button>
+                )}
+
+                {/* Universal Action: Move to Pending */}
+                {(selectedTask.status === 'Assigned' || selectedTask.status === 'In Progress') && (
+                  <Button
+                    fullWidth
+                    variant="outline"
+                    onClick={() => handleUpdateStatus('Pending')}
+                    className="py-3 border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 font-black text-[11px] uppercase tracking-widest"
+                    disabled={!workNote.trim()}
+                  >
+                    Hold (Pending)
+                  </Button>
+                )}
+              </div>
+
+              {(!workNote.trim() && (selectedTask.status === 'In Progress' || selectedTask.status === 'Pending')) && (
+                <p className="text-[10px] text-red-400 text-center font-medium animate-pulse">
+                  Please provide a reason or progress update in the notes.
+                </p>
               )}
-              {selectedTask.status === 'In Progress' && (
-                <Button fullWidth onClick={() => handleUpdateStatus('Completed')} className="py-3 bg-status-completed text-bgMain border-0 font-black text-[11px] uppercase tracking-widest hover:scale-[1.02] shadow-lg">
-                  Submit Completion
-                </Button>
-              )}
-              <Button variant="ghost" fullWidth onClick={() => setSelectedTask(null)} className="text-[11px] font-bold uppercase">Discard</Button>
+
+              <Button variant="ghost" fullWidth onClick={() => setSelectedTask(null)} className="text-[11px] font-bold uppercase">Close Panel</Button>
             </div>
 
             <div className="flex items-center gap-3 text-[10px] text-amber-500 bg-amber-500/5 p-4 rounded-xl border border-amber-500/10">

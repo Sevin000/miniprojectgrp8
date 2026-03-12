@@ -10,11 +10,17 @@ export interface User {
   name: string;
   email: string;
   role: Role;
-  skill?: string; // Specialization for maintenance staff
-  registerNumber?: string;
-  block?: string;
-  room?: string;
+  studentDetails?: {
+    registerNumber: string;
+    block: string;
+    room: string;
+  };
+  maintenanceDetails?: {
+    skill: string;
+    phone: string;
+  };
   avatar?: string;
+  token?: string;
 }
 
 export interface TimelineEvent {
@@ -27,7 +33,7 @@ export interface TimelineEvent {
 
 export interface Complaint {
   id: string;
-  studentId: string;
+  student: string | { id: string, name: string, email: string };
   studentName: string;
   room: string;
   block: string;
@@ -36,8 +42,8 @@ export interface Complaint {
   description: string;
   priority: Priority;
   status: Status;
-  assignedStaff?: string;
-  assignedWarden?: string;
+  assignedStaff?: string | { id: string, name: string };
+  assignedWarden?: string | { id: string, name: string };
   createdAt: string;
   updatedAt: string;
   timeline: TimelineEvent[];

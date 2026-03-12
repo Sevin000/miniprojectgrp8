@@ -8,10 +8,8 @@ interface ComplaintContextType {
   loading: boolean;
   error: string | null;
   fetchComplaints: () => Promise<void>;
-  addComplaint: (data: Partial<Complaint>) => Promise<void>;
   updateComplaintStatus: (id: string, status: Status, note: string, updatedBy: string) => Promise<void>;
-  assignStaff: (id: string, staffName: string, wardenName: string, staffId: string) => Promise<void>;
-  resolveComplaint: (id: string) => Promise<void>;
+  createComplaint: (complaintData: any) => Promise<void>;
 }
 
 const ComplaintContext = createContext<ComplaintContextType | undefined>(undefined);
@@ -27,15 +25,7 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     setLoading(true);
     try {
-      let endpoint = '/complaints';
-
-      if (user.role === 'Student') {
-        endpoint = '/complaints/my';
-      } else if (user.role === 'Maintenance') {
-        endpoint = '/complaints/assigned';
-      }
-      // Warden and Admin use /complaints (default)
-
+      const endpoint = user.role === 'Maintenance' ? '/complaints/assigned' : '/complaints/my';
       const res = await api.get(endpoint);
       setComplaints(res.data);
       setError(null);
@@ -51,16 +41,13 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     fetchComplaints();
   }, [fetchComplaints]);
 
-  const addComplaint = async (data: Partial<Complaint>) => {
-    setLoading(true);
+  const createComplaint = async (complaintData: any) => {
     try {
-      await api.post('/complaints', data);
-      await fetchComplaints(); // Refresh list
+      await api.post('/complaints', complaintData);
+      await fetchComplaints();
     } catch (err: any) {
       setError(err.response?.data?.message || "Failed to create complaint");
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -74,36 +61,14 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const assignStaff = async (id: string, staffName: string, wardenName: string, staffId: string) => {
-    try {
-      await api.put(`/complaints/assign/${id}`, { staffId });
-      await fetchComplaints();
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to assign staff");
-      throw err;
-    }
-  };
-
-  const resolveComplaint = async (id: string) => {
-    try {
-      await api.put(`/complaints/resolve/${id}`);
-      await fetchComplaints();
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to resolve complaint");
-      throw err;
-    }
-  };
-
   return (
     <ComplaintContext.Provider value={{
       complaints,
       loading,
       error,
       fetchComplaints,
-      addComplaint,
       updateComplaintStatus,
-      assignStaff,
-      resolveComplaint
+      createComplaint
     }}>
       {children}
     </ComplaintContext.Provider>

@@ -3,15 +3,15 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { 
-  LayoutDashboard, 
-  ClipboardList, 
-  ShieldAlert, 
-  Wrench, 
-  UserCircle, 
-  LogOut, 
-  Menu, 
-  X, 
+import {
+  LayoutDashboard,
+  ClipboardList,
+  ShieldAlert,
+  Wrench,
+  UserCircle,
+  LogOut,
+  Menu,
+  X,
   Bell,
   PlusCircle,
   BarChart3,
@@ -36,22 +36,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   };
 
   const menuItems = [
-    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: `/${user?.role.toLowerCase()}` },
-    { name: 'New Complaint', icon: <PlusCircle size={20} />, path: '/new-complaint', roles: ['Student'] },
-    { name: 'My Complaints', icon: <ClipboardList size={20} />, path: '/my-complaints', roles: ['Student'] },
+    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/maintenance' },
     { name: 'Assigned Tasks', icon: <Wrench size={20} />, path: '/assigned-tasks', roles: ['Maintenance'] },
-    { name: 'Management', icon: <ShieldAlert size={20} />, path: '/warden-panel', roles: ['Warden'] },
-    { name: 'Analytics', icon: <BarChart3 size={20} />, path: '/admin-panel', roles: ['Admin'] },
-    { name: 'Users', icon: <Users size={20} />, path: '/user-management', roles: ['Admin'] },
     { name: 'Profile', icon: <UserCircle size={20} />, path: '/profile' },
   ].filter(item => !item.roles || item.roles.includes(user?.role || ''));
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       <div className="p-6 flex items-center justify-between">
-        <motion.div 
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           className="font-bold text-xl text-primaryAccent tracking-tight flex items-center gap-2"
         >
           <div className="w-8 h-8 rounded-lg bg-primaryAccent flex items-center justify-center">
@@ -68,8 +63,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             to={item.path}
             className={({ isActive }) => `
               flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-300
-              ${isActive 
-                ? 'bg-primaryAccent/10 text-primaryAccent' 
+              ${isActive
+                ? 'bg-primaryAccent/10 text-primaryAccent'
                 : 'text-secondary hover:text-white hover:bg-white/5'}
             `}
           >
@@ -80,7 +75,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </nav>
 
       <div className="p-4 mt-auto">
-        <button 
+        <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-secondary hover:text-red-400 hover:bg-red-400/5 transition-all duration-300"
         >
@@ -97,14 +92,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
               className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 lg:hidden"
             />
-            <motion.aside 
+            <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -118,7 +113,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </AnimatePresence>
 
       {/* Desktop Sidebar */}
-      <motion.aside 
+      <motion.aside
         animate={{ width: sidebarOpen ? 260 : 80 }}
         className="hidden lg:flex relative bg-surface border-r border-white/5 flex-col z-40 transition-all"
       >
@@ -130,7 +125,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {/* Top Navbar */}
         <header className="h-16 bg-surface/50 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-6 z-30">
           <div className="flex items-center gap-4">
-            <button 
+            <button
               onClick={() => {
                 if (window.innerWidth < 1024) setMobileMenuOpen(true);
                 else setSidebarOpen(!sidebarOpen);
@@ -147,14 +142,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <span className="text-sm font-semibold">{user?.name}</span>
               <span className="text-xs text-secondary">{user?.role}</span>
             </div>
-            
+
             <button className="relative p-2 rounded-lg hover:bg-white/5 text-secondary">
               <Bell size={20} />
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primaryAccent rounded-full border-2 border-surface"></span>
             </button>
 
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0">
-              <img src={user?.avatar} alt="Avatar" className="w-full h-full object-cover" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-primaryAccent/10 flex items-center justify-center">
+              {user?.avatar ? (
+                <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+              ) : (
+                <UserCircle className="text-primaryAccent" size={24} />
+              )}
             </div>
           </div>
         </header>
