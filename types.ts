@@ -1,5 +1,5 @@
 
-export type Role = 'Student' | 'Warden' | 'Maintenance' | 'Admin' | 'Guest';
+export type Role = 'Student' | 'Guest';
 
 export type Status = 'Pending' | 'Assigned' | 'In Progress' | 'Completed' | 'Resolved' | 'Rejected';
 
