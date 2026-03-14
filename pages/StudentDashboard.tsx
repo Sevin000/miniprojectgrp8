@@ -15,7 +15,11 @@ export const StudentDashboard: React.FC = () => {
   const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
 
-  const studentComplaints = complaints.filter(c => c.studentId === user?.id);
+  const studentComplaints = complaints.filter(c => {
+    const cid = (c as any).student || c.studentId;
+    const uid = user?.id || (user as any)?._id;
+    return String(cid) === String(uid);
+  });
   const stats = {
     total: studentComplaints.length,
     pending: studentComplaints.filter(c => c.status === 'Pending').length,
@@ -33,7 +37,7 @@ export const StudentDashboard: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
           <h1 className="text-2xl md:text-3xl font-bold mb-1">Welcome, {user?.name}</h1>
-          <p className="text-secondary text-sm md:text-base">Track your grievance requests for {user?.block}, Room {user?.room}</p>
+          <p className="text-secondary text-sm md:text-base">Track your grievance requests for {user?.studentDetails?.block || user?.block || 'Not Assigned'}, Room {user?.studentDetails?.room || user?.room || 'Not Assigned'}</p>
         </motion.div>
         <Button onClick={() => setIsNewModalOpen(true)} className="py-3 px-6 shadow-gold w-full md:w-auto">
           <Plus size={20} />
@@ -186,8 +190,8 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
     category: 'Electrical',
     priority: 'Medium' as Priority,
     description: '',
-    room: user?.room || '302',
-    block: user?.block || 'C-Block'
+    room: user?.studentDetails?.room || user?.room || '302',
+    block: user?.studentDetails?.block || user?.block || 'C-Block'
   });
 
   const [error, setError] = useState('');
@@ -245,7 +249,7 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
               setData({ ...data, description: e.target.value });
               if (error) setError('');
             }}
-            required={data.category.includes('Other')}
+            required
           />
           {error && <p className="text-primaryAccent text-xs mt-1 ml-1">{error}</p>}
         </div>

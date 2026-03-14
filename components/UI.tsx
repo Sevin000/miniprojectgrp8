@@ -17,7 +17,7 @@ export const Button: React.FC<ButtonProps> = ({ children, variant = 'primary', f
   };
 
   return (
-    <button 
+    <button
       className={`${baseStyles} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
     >
@@ -34,7 +34,7 @@ interface CardProps extends HTMLMotionProps<"div"> {
 
 export const Card: React.FC<CardProps> = ({ children, className = '', hover = true, ...props }) => {
   return (
-    <motion.div 
+    <motion.div
       whileHover={hover ? { y: -4, backgroundColor: '#10101a' } : {}}
       className={`bg-surface border border-white/5 rounded-xl p-5 ${className} ${props.onClick ? 'cursor-pointer' : ''}`}
       {...props}
@@ -81,7 +81,7 @@ export const Input: React.FC<React.InputHTMLAttributes<HTMLInputElement> & { lab
   return (
     <div className="w-full">
       {label && <label className="block text-sm text-secondary mb-1.5 ml-1">{label}</label>}
-      <input 
+      <input
         className={`w-full bg-elevated border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primaryAccent transition-colors ${className}`}
         {...props}
       />
@@ -93,7 +93,7 @@ export const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement> & { 
   return (
     <div className="w-full">
       {label && <label className="block text-sm text-secondary mb-1.5 ml-1">{label}</label>}
-      <select 
+      <select
         className={`w-full bg-elevated border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primaryAccent transition-colors appearance-none ${className}`}
         {...props}
       >
@@ -108,14 +108,14 @@ export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: stri
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <motion.div 
-        initial={{ opacity: 0 }} 
-        animate={{ opacity: 1 }} 
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
       />
-      <motion.div 
+      <motion.div
         initial={{ scale: 0.95, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         className="relative bg-surface border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
@@ -128,7 +128,7 @@ export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: stri
             </svg>
           </button>
         </div>
-        <div className="p-6">
+        <div className="p-6 max-h-[calc(90vh-80px)] overflow-y-auto custom-scrollbar">
           {children}
         </div>
       </motion.div>

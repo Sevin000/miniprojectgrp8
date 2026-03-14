@@ -74,6 +74,25 @@ export const Register: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="md:col-span-2">
+              <Input
+                label="Full Name"
+                placeholder="John Doe"
+                required
+                value={formData.name}
+                onChange={e => setFormData({ ...formData, name: e.target.value })}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                label="Email Address"
+                type="email"
+                placeholder="name@university.edu"
+                required
+                value={formData.email}
+                onChange={e => setFormData({ ...formData, email: e.target.value })}
+              />
+            </div>
             <Input
               label="Register Number"
               placeholder="RA21..."
@@ -88,10 +107,10 @@ export const Register: React.FC = () => {
               onChange={e => setFormData({ ...formData, block: e.target.value })}
             >
               <option value="">Select Block</option>
-              <option value="A">A-Block</option>
-              <option value="B">B-Block</option>
-              <option value="C">C-Block</option>
-              <option value="D">D-Block</option>
+              <option value="A-Block">A-Block</option>
+              <option value="B-Block">B-Block</option>
+              <option value="C-Block">C-Block</option>
+              <option value="D-Block">D-Block</option>
             </Select>
             <div className="md:col-span-2">
               <Input

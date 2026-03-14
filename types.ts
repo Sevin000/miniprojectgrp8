@@ -10,7 +10,17 @@ export interface User {
   name: string;
   email: string;
   role: Role;
-  skill?: string; // Specialization for maintenance staff
+  studentDetails?: {
+    registerNumber: string;
+    block: string;
+    room: string;
+  };
+  maintenanceDetails?: {
+    skill: string;
+    phone: string;
+  };
+  // Legacy fields for compatibility
+  skill?: string;
   registerNumber?: string;
   block?: string;
   room?: string;
