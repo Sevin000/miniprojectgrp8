@@ -27,7 +27,7 @@ export interface TimelineEvent {
 
 export interface Complaint {
   id: string;
-  studentId: string;
+  student: string | { id: string, name: string, email: string };
   studentName: string;
   room: string;
   block: string;
@@ -36,8 +36,8 @@ export interface Complaint {
   description: string;
   priority: Priority;
   status: Status;
-  assignedStaff?: string;
-  assignedWarden?: string;
+  assignedStaff?: string | { id: string, name: string };
+  assignedWarden?: string | { id: string, name: string };
   createdAt: string;
   updatedAt: string;
   timeline: TimelineEvent[];
