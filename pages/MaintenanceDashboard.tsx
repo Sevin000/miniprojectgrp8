@@ -12,7 +12,7 @@ export const MaintenanceDashboard: React.FC = () => {
   const [selectedTask, setSelectedTask] = useState<Complaint | null>(null);
   const [workNote, setWorkNote] = useState('');
 
-  // Maintenance staff only receive their assigned tasks from the server, 
+  // Maintenance staff only receive their  assigned tasks from the server, 
   // so we can use the complaints array directly.
   const myTasks = complaints;
 
