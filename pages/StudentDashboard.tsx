@@ -137,7 +137,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </div >
 
       <NewComplaintModal
         isOpen={isNewModalOpen}
@@ -170,7 +170,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
         )}
       </Modal>
-    </div>
+    </div >
   );
 };
 
