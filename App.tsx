@@ -14,7 +14,7 @@ import Profile from "./pages/Profile";
 const getDashboardPath = (user: any) => {
   if (!user) return '/login';
   switch (user.role) {
-    case 'Admin': return '/admin';
+    case 'Admin': return '/admin';  //updated
     default: return '/admin'; // Redirect everything else to admin or login
   }
 };
