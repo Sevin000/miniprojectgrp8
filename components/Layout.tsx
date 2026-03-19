@@ -156,8 +156,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   alt="avatar"
                   className="w-full h-full object-cover"
                 />
-              ) } //
-            </div> //updated
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-blue-500 text-white font-bold">
+                  {user?.name?.charAt(0).toUpperCase()}
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
