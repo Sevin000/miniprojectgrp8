@@ -148,7 +148,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Bell size={20} />
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primaryAccent rounded-full border-2 border-surface"></span>
             </button>
-
             <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0 flex items-center justify-center">
               {user?.profileImage ? (
                 <img
@@ -156,7 +155,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   alt="avatar"
                   className="w-full h-full object-cover"
                 />
-              )} // need to fix this dashboard issue
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-blue-500 text-white font-bold">
+                  {user?.name?.charAt(0).toUpperCase()}
+                </div>
+              )}
             </div>
           </div>
         </header>
