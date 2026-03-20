@@ -60,7 +60,16 @@ export const MaintenanceDashboard: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-white/5">
               {myTasks.map((t) => (
-                <tr key={t.id} className="hover:bg-white/[0.02] group">
+                <tr
+  key={t.id}
+  className={`hover:bg-white/[0.02] group transition-all duration-200 ${
+    t.priority === 'High'
+      ? 'border-l-4 border-red-500'
+      : t.priority === 'Medium'
+      ? 'border-l-4 border-yellow-500'
+      : 'border-l-4 border-green-500/40'
+  }`}
+>
                   <td className="px-6 py-4">
                     <div className="font-bold text-white group-hover:text-primaryAccent transition-colors">{t.title}</div>
                     <div className="text-[10px] text-tertiary font-mono uppercase mt-1">
