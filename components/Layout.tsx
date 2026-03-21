@@ -160,7 +160,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   {user?.name?.charAt(0).toUpperCase()}
                 </div>
               )}
-            </div>//  layoutupdated
+            </div>
           </div>
         </header>
 
