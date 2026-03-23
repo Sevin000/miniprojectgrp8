@@ -52,8 +52,49 @@ const createUser = async (req, res) => {
     }
 };
 
+// @desc    Update user password
+// @route   PUT /api/users/:id/password
+// @access  Private (Admin)
+const updatePassword = async (req, res) => {
+    const { password } = req.body;
+
+    if (!password) {
+        return res.status(400).json({ message: 'Please provide a new password' });
+    }
+
+    const user = await User.findById(req.params.id);
+    if (!user) {
+        return res.status(404).json({ message: 'User not found' });
+    }
+
+    user.password = password; // Pre-save hook will handle hashing
+    await user.save();
+
+    res.json({ message: 'Password updated successfully' });
+};
+
+// @desc    Delete a user
+// @route   DELETE /api/users/:id
+// @access  Private (Admin)
+const deleteUser = async (req, res) => {
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+        return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (user.role === 'Admin' && user.id === req.user.id) {
+        return res.status(400).json({ message: 'Cannot delete your own admin account' });
+    }
+
+    await User.findByIdAndDelete(req.params.id);
+    res.json({ message: 'User removed successfully' });
+};
+
 module.exports = {
     getAllUsers,
     getMaintenanceStaff,
-    createUser
+    createUser,
+    updatePassword,
+    deleteUser
 };

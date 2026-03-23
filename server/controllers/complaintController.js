@@ -165,6 +165,35 @@ const resolveComplaint = async (req, res) => {
     res.status(200).json(complaint);
 };
 
+// @desc    Update complaint details (edit)
+// @route   PUT /api/complaints/:id
+// @access  Private (Warden, Admin)
+const updateComplaint = async (req, res) => {
+    const { title, description, category, priority, room, block } = req.body;
+
+    const complaint = await Complaint.findById(req.params.id);
+
+    if (!complaint) {
+        return res.status(404).json({ message: 'Complaint not found' });
+    }
+
+    if (title) complaint.title = title;
+    if (description) complaint.description = description;
+    if (category) complaint.category = category;
+    if (priority) complaint.priority = priority;
+    if (room) complaint.room = room;
+    if (block) complaint.block = block;
+
+    complaint.timeline.push({
+        status: complaint.status,
+        note: `Complaint details updated by ${req.user.name}`,
+        updatedBy: req.user.name
+    });
+
+    await complaint.save();
+    res.status(200).json(complaint);
+};
+
 module.exports = {
     createComplaint,
     getMyComplaints,
@@ -172,5 +201,6 @@ module.exports = {
     getAssignedComplaints,
     assignStaff,
     updateStatus,
-    resolveComplaint
+    resolveComplaint,
+    updateComplaint
 };

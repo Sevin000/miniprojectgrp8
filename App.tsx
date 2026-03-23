@@ -8,11 +8,20 @@ import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { StudentDashboard } from './pages/StudentDashboard';
-import { Profile } from './pages/Profile';
+import { WardenDashboard } from './pages/WardenDashboard';
+import { MaintenanceDashboard } from './pages/MaintenanceDashboard';
+import { AdminDashboard } from './pages/AdminDashboard';
+import Profile from "./pages/Profile";
 
+// Helper to get dashboard path based on role
 const getDashboardPath = (user: any) => {
   if (!user) return '/login';
-  return '/student';
+  switch (user.role) {
+    case 'Admin': return '/admin';
+    case 'Warden': return '/warden';
+    case 'Maintenance': return '/maintenance';
+    default: return '/student';
+  }
 };
 
 // Component to handle root path redirection
@@ -67,8 +76,28 @@ const App: React.FC = () => {
             <Route path="/new-complaint" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
             <Route path="/my-complaints" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
 
+            {/* Warden Routes */}
+            <Route path="/warden" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
+            <Route path="/warden-panel" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
+
+            {/* Maintenance Routes */}
+            <Route path="/maintenance" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
+            <Route path="/assigned-tasks" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
+
+            {/* Admin Routes */}
+            <Route path="/admin" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/admin-panel" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/user-management" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
+
             {/* Profile Route */}
-            <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Fallback route */}
             <Route path="*" element={<RootRedirect />} />

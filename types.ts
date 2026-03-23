@@ -1,5 +1,5 @@
 
-export type Role = 'Student' | 'Guest';
+export type Role = 'Student' | 'Warden' | 'Maintenance' | 'Admin' | 'Guest';
 
 export type Status = 'Pending' | 'Assigned' | 'In Progress' | 'Completed' | 'Resolved' | 'Rejected';
 
@@ -10,17 +10,7 @@ export interface User {
   name: string;
   email: string;
   role: Role;
-  studentDetails?: {
-    registerNumber: string;
-    block: string;
-    room: string;
-  };
-  maintenanceDetails?: {
-    skill: string;
-    phone: string;
-  };
-  // Legacy fields for compatibility
-  skill?: string;
+  skill?: string; // Specialization for maintenance staff
   registerNumber?: string;
   block?: string;
   room?: string;
@@ -37,7 +27,7 @@ export interface TimelineEvent {
 
 export interface Complaint {
   id: string;
-  studentId: string;
+  student: string | { id: string, name: string, email: string };
   studentName: string;
   room: string;
   block: string;
@@ -46,8 +36,8 @@ export interface Complaint {
   description: string;
   priority: Priority;
   status: Status;
-  assignedStaff?: string;
-  assignedWarden?: string;
+  assignedStaff?: string | { id: string, name: string };
+  assignedWarden?: string | { id: string, name: string };
   createdAt: string;
   updatedAt: string;
   timeline: TimelineEvent[];
