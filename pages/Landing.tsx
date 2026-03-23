@@ -30,7 +30,7 @@ export const Landing: React.FC = () => {
             <div className="w-[600px] h-[600px] bg-primaryAccent/30 rounded-full blur-[120px]" />
           </div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl md:text-7xl font-bold mb-6 relative z-10"
@@ -38,7 +38,7 @@ export const Landing: React.FC = () => {
             Hostel Issues.<br />
             <span className="text-primaryAccent">Resolved Transparently.</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -46,14 +46,14 @@ export const Landing: React.FC = () => {
           >
             A high-performance digital grievance redressal platform. Report, track, and resolve hostel complaints with real-time updates and seamless delegation.
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4 relative z-10"
           >
-            <Button className="px-8 py-4 text-lg" onClick={() => navigate('/login')}>Login to Dashboard</Button>
-            <Button variant="outline" className="px-8 py-4 text-lg" onClick={() => navigate('/register')}>Join as Student</Button>
+            <Button className="px-8 py-4 text-base" onClick={() => navigate('/login')}>Admin Portal</Button>
+            <Button variant="outline" className="px-8 py-4 text-base" onClick={() => navigate('/register')}>Apply for Access</Button>
           </motion.div>
         </section>
 
@@ -62,22 +62,22 @@ export const Landing: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-16">Core Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <FeatureCard 
+              <FeatureCard
                 icon={<Zap className="text-yellow-400" />}
                 title="Easy Submission"
                 description="One-click complaint filing with category tags and image uploads."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={<Clock className="text-blue-400" />}
                 title="Real-time Tracking"
                 description="Watch your complaints move through the resolution timeline live."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={<Shield className="text-purple-400" />}
                 title="Warden Delegation"
                 description="Smart task distribution to specialized maintenance personnel."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={<CheckCircle className="text-green-400" />}
                 title="Verified Resolution"
                 description="Two-step verification process to ensure issues are truly resolved."
@@ -88,15 +88,15 @@ export const Landing: React.FC = () => {
 
         {/* Workflow */}
         <section className="px-6 py-20 max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-16">How it Works</h2>
+          <h2 className="text-3xl font-bold mb-16">Administrative Workflow</h2>
           <div className="flex flex-col gap-8">
-            <WorkflowStep num="1" title="Student raises complaint" desc="Fill out a simple form with issue details." />
+            <WorkflowStep num="1" title="System Monitoring" desc="View all active hostel complaints in one central dashboard." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="2" title="Warden assigns task" desc="Review and delegate to relevant staff." />
+            <WorkflowStep num="2" title="User Management" desc="Control access for wardens and maintenance personnel." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="3" title="Staff completes work" desc="Update progress and mark as completed." />
+            <WorkflowStep num="3" title="Resource Allocation" desc="Delegate tasks and monitor resolution efficiency." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="4" title="Warden verifies resolution" desc="Final check before resolving the ticket." />
+            <WorkflowStep num="4" title="Strategic Analytics" desc="Identify recurring issues and optimize hostel operations." />
           </div>
         </section>
       </main>
