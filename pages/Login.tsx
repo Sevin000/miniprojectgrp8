@@ -14,10 +14,7 @@ export const Login: React.FC = () => {
   // Session logic: If user is already logged in, skip login and go to dashboard
   useEffect(() => {
     if (isAuthenticated && user) {
-      const path = user.role === 'Admin' ? '/admin' :
-        user.role === 'Warden' ? '/warden' :
-          user.role === 'Maintenance' ? '/maintenance' : '/student';
-      navigate(path, { replace: true });
+      navigate('/student', { replace: true });
     }
   }, [isAuthenticated, user, navigate]);
 

@@ -27,14 +27,7 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     setLoading(true);
     try {
-      let endpoint = '/complaints';
-
-      if (user.role === 'Student') {
-        endpoint = '/complaints/my';
-      } else if (user.role === 'Maintenance') {
-        endpoint = '/complaints/assigned';
-      }
-      // Warden and Admin use /complaints (default)
+      let endpoint = '/complaints/my';
 
       const res = await api.get(endpoint);
       setComplaints(res.data);
