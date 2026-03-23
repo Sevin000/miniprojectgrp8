@@ -9,7 +9,7 @@ export const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register, error } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [role, setRole] = useState<'Student' | 'Warden' | 'Maintenance' | 'Admin'>('Student');
+  const role = 'Student';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -40,19 +40,11 @@ export const Register: React.FC = () => {
         block: formData.block,
         room: formData.room
       };
-    } else if (role === 'Maintenance') {
-      payload.maintenanceDetails = {
-        skill: formData.skill,
-        phone: formData.phone
-      };
     }
 
     try {
       await register(payload);
-      const dashboardPath = role === 'Admin' ? '/admin' :
-        role === 'Warden' ? '/warden' :
-          role === 'Maintenance' ? '/maintenance' : '/student';
-      navigate(dashboardPath, { replace: true });
+      navigate('/student', { replace: true });
     } catch (err) {
       console.error(err);
       setIsSubmitting(false);
@@ -82,17 +74,7 @@ export const Register: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="md:col-span-2">
-              <Select
-                label="Registering As"
-                required
-                value={role}
-                onChange={e => setRole(e.target.value as any)}
-              >
-                <option value="Student">Student</option>
-                <option value="Maintenance">Maintenance Staff</option>
-              </Select>
-            </div>
+            {/* Role selection removed - only Student registration allowed */}
 
             <Input
               label="Full Name"
@@ -127,10 +109,10 @@ export const Register: React.FC = () => {
                   onChange={e => setFormData({ ...formData, block: e.target.value })}
                 >
                   <option value="">Select Block</option>
-                  <option value="A">A-Block</option>
-                  <option value="B">B-Block</option>
-                  <option value="C">C-Block</option>
-                  <option value="D">D-Block</option>
+                  <option value="A-Block">A-Block</option>
+                  <option value="B-Block">B-Block</option>
+                  <option value="C-Block">C-Block</option>
+                  <option value="D-Block">D-Block</option>
                 </Select>
                 <div className="md:col-span-2">
                   <Input
@@ -144,31 +126,7 @@ export const Register: React.FC = () => {
               </>
             )}
 
-            {role === 'Maintenance' && (
-              <>
-                <Input
-                  label="Phone Number"
-                  placeholder="+91 98765 43210"
-                  required
-                  value={formData.phone}
-                  onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                />
-                <Select
-                  label="Specialization"
-                  required
-                  value={formData.skill}
-                  onChange={e => setFormData({ ...formData, skill: e.target.value })}
-                >
-                  <option value="">Select Skill</option>
-                  <option value="Electrical">Electrical</option>
-                  <option value="Plumbing">Plumbing</option>
-                  <option value="Carpentry">Carpentry</option>
-                  <option value="Cleaning">Cleaning</option>
-                  <option value="Appliances">Appliances</option>
-                  <option value="Other">Other</option>
-                </Select>
-              </>
-            )}
+            {/* Maintenance details removed */}
 
             <div className="md:col-span-2">
               <Input

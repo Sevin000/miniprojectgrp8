@@ -128,9 +128,63 @@ export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: stri
             </svg>
           </button>
         </div>
-        <div className="p-6">
+        <div className="p-6 max-h-[calc(90vh-80px)] overflow-y-auto custom-scrollbar">
           {children}
         </div>
+      </motion.div>
+    </div>
+  );
+};
+
+export const Toast: React.FC<{ 
+  message: string; 
+  type: 'success' | 'error' | 'info'; 
+  onClose: () => void;
+  isOpen: boolean;
+}> = ({ message, type, onClose, isOpen }) => {
+  React.useEffect(() => {
+    if (isOpen) {
+      const timer = setTimeout(onClose, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const colors = {
+    success: 'bg-green-500/10 border-green-500/20 text-green-400',
+    error: 'bg-red-500/10 border-red-500/20 text-red-500',
+    info: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+  };
+
+  const icons = {
+    success: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+      </svg>
+    ),
+    error: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    ),
+    info: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    ),
+  };
+
+  return (
+    <div className="fixed bottom-8 right-8 z-[100]">
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
+        className={`flex items-center gap-3 px-6 py-4 rounded-xl border backdrop-blur-md shadow-2xl ${colors[type]}`}
+      >
+        {icons[type]}
+        <span className="font-medium">{message}</span>
       </motion.div>
     </div>
   );

@@ -2,11 +2,17 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useComplaints } from '../context/ComplaintContext';
-import { Button, Card, StatusBadge, PriorityBadge, Modal, Input, Select } from '../components/UI';
+import { Button, Card, StatusBadge, PriorityBadge, Modal, Input, Select, Toast } from '../components/UI';
 import { ComplaintTimeline } from '../components/ComplaintTimeline';
 import { Plus, Info, Clock, CheckCircle2, AlertCircle, UserCheck } from 'lucide-react';
 import { Complaint, Priority } from '../types';
 import { motion } from 'framer-motion';
+
+const normalizeBlock = (block: string | undefined): string => {
+  if (!block) return 'Not Assigned';
+  if (['A', 'B', 'C', 'D'].includes(block)) return `${block}-Block`;
+  return block;
+};
 
 export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -14,8 +20,19 @@ export const StudentDashboard: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
+  const [toast, setToast] = useState<{ isOpen: boolean; message: string; type: 'success' | 'error' | 'info' }>({
+    isOpen: false,
+    message: '',
+    type: 'success'
+  });
 
-  const studentComplaints = complaints.filter(c => c.studentId === user?.id);
+  // The API already filters for my complaints, but we can verify by ID if needed.
+  // We'll use c.student (backend field) or c.studentId (frontend type) depending on what's available
+  const studentComplaints = complaints.filter(c => {
+    const cid = (c as any).student || c.studentId;
+    const uid = user?.id || (user as any)?._id;
+    return String(cid) === String(uid);
+  });
   const stats = {
     total: studentComplaints.length,
     pending: studentComplaints.filter(c => c.status === 'Pending').length,
@@ -33,7 +50,7 @@ export const StudentDashboard: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
           <h1 className="text-2xl md:text-3xl font-bold mb-1">Welcome, {user?.name}</h1>
-          <p className="text-secondary text-sm md:text-base">Track your grievance requests for {user?.block}, Room {user?.room}</p>
+          <p className="text-secondary text-sm md:text-base">Track your grievance requests for {normalizeBlock(user?.studentDetails?.block || user?.block)}, Room {user?.studentDetails?.room || user?.room}</p>
         </motion.div>
         <Button onClick={() => setIsNewModalOpen(true)} className="py-3 px-6 shadow-gold w-full md:w-auto">
           <Plus size={20} />
@@ -137,10 +154,32 @@ export const StudentDashboard: React.FC = () => {
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
         user={user}
-        onSubmit={(data) => {
-          addComplaint(data);
-          setIsNewModalOpen(false);
+        onSubmit={async (data) => {
+          console.log("Submitting complaint with data:", data);
+          try {
+            await addComplaint(data);
+            setIsNewModalOpen(false);
+            setToast({
+              isOpen: true,
+              message: 'Successfully complaint submitted',
+              type: 'success'
+            });
+          } catch (err) {
+            console.error("Submission failed:", err);
+            setToast({
+              isOpen: true,
+              message: 'Failed to submit complaint',
+              type: 'error'
+            });
+          }
         }}
+      />
+
+      <Toast 
+        isOpen={toast.isOpen} 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast(prev => ({ ...prev, isOpen: false }))} 
       />
 
       <Modal
@@ -186,9 +225,24 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
     category: 'Electrical',
     priority: 'Medium' as Priority,
     description: '',
-    room: user?.room || '302',
-    block: user?.block || 'C-Block'
+    room: user?.studentDetails?.room || user?.room || '302',
+    block: normalizeBlock(user?.studentDetails?.block || user?.block) === 'Not Assigned' ? 'C-Block' : normalizeBlock(user?.studentDetails?.block || user?.block)
   });
+
+  // Sync state when user data is loaded or modal is opened
+  React.useEffect(() => {
+    if (isOpen && user) {
+      setData(prev => ({
+        ...prev,
+        room: user?.studentDetails?.room || user?.room || prev.room,
+        block: normalizeBlock(user?.studentDetails?.block || user?.block) !== 'Not Assigned'
+          ? normalizeBlock(user?.studentDetails?.block || user?.block)
+          : prev.block
+      }));
+    }
+  }, [isOpen, user]);
+
+  const { error: contextError } = useComplaints();
 
   const [error, setError] = useState('');
 
@@ -245,9 +299,10 @@ const NewComplaintModal = ({ isOpen, onClose, onSubmit, user }: any) => {
               setData({ ...data, description: e.target.value });
               if (error) setError('');
             }}
-            required={data.category.includes('Other')}
+            required
           />
           {error && <p className="text-primaryAccent text-xs mt-1 ml-1">{error}</p>}
+          {contextError && <p className="text-primaryAccent text-xs mt-1 ml-1">{contextError}</p>}
         </div>
         <div className="mt-6 pt-6 border-t border-white/5">
           <Button fullWidth type="submit" className="py-3 shadow-gold">Submit Complaint</Button>

@@ -8,6 +8,7 @@ import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { StudentDashboard } from './pages/StudentDashboard';
+import { Profile } from './pages/Profile';
 import { WardenDashboard } from './pages/WardenDashboard';
 import { MaintenanceDashboard } from './pages/MaintenanceDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
@@ -89,7 +90,7 @@ const App: React.FC = () => {
             <Route path="/user-management" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
 
             {/* Profile Route */}
-            <Route path="/profile" element={<ProtectedRoute><div className="p-8">Profile Page (Under Construction)</div></ProtectedRoute>} />
+            <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
             {/* Fallback route */}
             <Route path="*" element={<RootRedirect />} />

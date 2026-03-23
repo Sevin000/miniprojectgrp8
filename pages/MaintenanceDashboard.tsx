@@ -13,7 +13,11 @@ export const MaintenanceDashboard: React.FC = () => {
   const [workNote, setWorkNote] = useState('');
 
   // Critical Filter: Only show complaints assigned to the current user
-  const myTasks = complaints.filter(c => c.assignedStaff === user?.name);
+  const myTasks = complaints.filter(c => {
+    const assignedId = (c as any).assignedStaffId || (c as any).assignedStaff;
+    const uid = user?.id || (user as any)?._id;
+    return String(assignedId) === String(uid) || c.assignedStaff === user?.name;
+  });
 
   const stats = {
     assigned: myTasks.filter(c => c.status === 'Assigned').length,
