@@ -464,9 +464,9 @@ ${selectedComplaint.timeline?.map((event: any) =>
                                 <div className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-white/5" />
                               )}
                               <div className={`w - 6 h - 6 rounded - full flex items - center justify - center shrink - 0 z - 10 ${event.status === 'Pending' ? 'bg-yellow-500/20 text-yellow-500' :
-                                  event.status === 'Assigned' ? 'bg-blue-500/20 text-blue-500' :
-                                    event.status === 'Resolved' ? 'bg-green-500/20 text-green-500' :
-                                      'bg-white/10 text-tertiary'
+                                event.status === 'Assigned' ? 'bg-blue-500/20 text-blue-500' :
+                                  event.status === 'Resolved' ? 'bg-green-500/20 text-green-500' :
+                                    'bg-white/10 text-tertiary'
                                 } `}>
                                 <Clock size={12} />
                               </div>

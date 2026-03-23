@@ -7,25 +7,21 @@ import { Layout } from './components/Layout';
 import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
-<<<<<<< HEAD
+import { StudentDashboard } from './pages/StudentDashboard';
 import { WardenDashboard } from './pages/WardenDashboard';
-=======
+import { MaintenanceDashboard } from './pages/MaintenanceDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
->>>>>>> origin/main
 import Profile from "./pages/Profile";
 
 // Helper to get dashboard path based on role
 const getDashboardPath = (user: any) => {
   if (!user) return '/login';
-<<<<<<< HEAD
-  if (user.role === 'Warden') return '/warden';
-  return '/login'; // Or some other default if they aren't a warden
-=======
   switch (user.role) {
-    case 'Admin': return '/admin';  //update
-    default: return '/admin'; // Redirect everything else to admin or login
+    case 'Admin': return '/admin';
+    case 'Warden': return '/warden';
+    case 'Maintenance': return '/maintenance';
+    default: return '/student';
   }
->>>>>>> origin/main
 };
 
 // Component to handle root path redirection
@@ -42,7 +38,7 @@ const RootRedirect: React.FC = () => {
   return <Navigate to="/login" replace />;
 };
 
-// ProtectedRoute component to handle authentication and role-based access
+// ProtectedRoute component to handle authentication and role-based access. 
 const ProtectedRoute: React.FC<{ children?: React.ReactNode; roles?: string[] }> = ({ children, roles }) => {
   const { user, isAuthenticated, loading } = useAuth();
 
@@ -75,16 +71,23 @@ const App: React.FC = () => {
             <Route path="/register" element={<Register />} />
             <Route path="/landing" element={<Landing />} />
 
-<<<<<<< HEAD
+            {/* Student Routes */}
+            <Route path="/student" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
+            <Route path="/new-complaint" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
+            <Route path="/my-complaints" element={<ProtectedRoute roles={['Student']}><StudentDashboard /></ProtectedRoute>} />
+
             {/* Warden Routes */}
             <Route path="/warden" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
             <Route path="/warden-panel" element={<ProtectedRoute roles={['Warden']}><WardenDashboard /></ProtectedRoute>} />
-=======
+
+            {/* Maintenance Routes */}
+            <Route path="/maintenance" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
+            <Route path="/assigned-tasks" element={<ProtectedRoute roles={['Maintenance']}><MaintenanceDashboard /></ProtectedRoute>} />
+
             {/* Admin Routes */}
             <Route path="/admin" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
             <Route path="/admin-panel" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
             <Route path="/user-management" element={<ProtectedRoute roles={['Admin']}><AdminDashboard /></ProtectedRoute>} />
->>>>>>> origin/main
 
             {/* Profile Route */}
             <Route

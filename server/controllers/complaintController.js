@@ -1,10 +1,9 @@
 const Complaint = require('../models/Complaint');
 const User = require('../models/User');
 
-<<<<<<< HEAD
 // @desc    Create a new complaint
 // @route   POST /api/complaints
-// @access  Private (Student, Warden)
+// @access  Private (Student)
 const createComplaint = async (req, res) => {
     const { title, description, category, priority, room, block } = req.body;
 
@@ -43,11 +42,9 @@ const getMyComplaints = async (req, res) => {
     res.status(200).json(complaints);
 };
 
-=======
->>>>>>> origin/main
 // @desc    Get all complaints
 // @route   GET /api/complaints
-// @access  Private (Admin)
+// @access  Private (Warden, Admin)
 const getAllComplaints = async (req, res) => {
     const complaints = await Complaint.find()
         .populate('student', 'name email room block')
@@ -57,9 +54,17 @@ const getAllComplaints = async (req, res) => {
     res.status(200).json(complaints);
 };
 
+// @desc    Get assigned complaints
+// @route   GET /api/complaints/assigned
+// @access  Private (Maintenance)
+const getAssignedComplaints = async (req, res) => {
+    const complaints = await Complaint.find({ assignedStaff: req.user.id }).sort({ updatedAt: -1 });
+    res.status(200).json(complaints);
+};
+
 // @desc    Assign staff to complaint
 // @route   PUT /api/complaints/assign/:id
-// @access  Private (Admin)
+// @access  Private (Warden)
 const assignStaff = async (req, res) => {
     const { staffId } = req.body;
 
@@ -89,7 +94,7 @@ const assignStaff = async (req, res) => {
 
 // @desc    Update complaint status
 // @route   PUT /api/complaints/update-status/:id
-// @access  Private (Admin)
+// @access  Private (Maintenance, Warden)
 const updateStatus = async (req, res) => {
     const { status, note } = req.body;
 
@@ -97,6 +102,11 @@ const updateStatus = async (req, res) => {
 
     if (!complaint) {
         return res.status(404).json({ message: 'Complaint not found' });
+    }
+
+    // Verification: only assigned staff or warden can update
+    if (req.user.role === 'Maintenance' && complaint.assignedStaff.toString() !== req.user.id) {
+        return res.status(401).json({ message: 'Not authorized to update this complaint' });
     }
 
     complaint.status = status;
@@ -112,7 +122,7 @@ const updateStatus = async (req, res) => {
 
 // @desc    Resolve complaint
 // @route   PUT /api/complaints/resolve/:id
-// @access  Private (Admin)
+// @access  Private (Warden)
 const resolveComplaint = async (req, res) => {
     const complaint = await Complaint.findById(req.params.id);
 
@@ -133,11 +143,7 @@ const resolveComplaint = async (req, res) => {
 
 // @desc    Update complaint details (edit)
 // @route   PUT /api/complaints/:id
-<<<<<<< HEAD
 // @access  Private (Warden, Admin)
-=======
-// @access  Private (Admin)
->>>>>>> origin/main
 const updateComplaint = async (req, res) => {
     const { title, description, category, priority, room, block } = req.body;
 
@@ -165,7 +171,10 @@ const updateComplaint = async (req, res) => {
 };
 
 module.exports = {
+    createComplaint,
+    getMyComplaints,
     getAllComplaints,
+    getAssignedComplaints,
     assignStaff,
     updateStatus,
     resolveComplaint,

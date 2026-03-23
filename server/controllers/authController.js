@@ -19,6 +19,10 @@ const registerUser = async (req, res) => {
         return res.status(400).json({ message: 'Please add all fields' });
     }
 
+    if (role !== 'Maintenance' && role !== 'Student') {
+        return res.status(403).json({ message: 'Invalid registration role' });
+    }
+
     // Check if user exists
     const userExists = await User.findOne({ email });
 
