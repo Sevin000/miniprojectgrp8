@@ -30,6 +30,38 @@ const Profile = () => {
                 {/* Divider */}
                 <div className="border-t border-gray-800 my-4"></div>
 
+<<<<<<< HEAD
+=======
+                {/* STUDENT DETAILS */}
+                {user.role === "Student" && user.studentDetails && (
+                    <div>
+                        <h2 className="text-lg font-semibold mb-3">Student Details</h2>
+
+                        <p className="text-gray-400 text-sm">Register Number</p>
+                        <p className="mb-2">{user.studentDetails.registerNumber}</p>
+
+                        <p className="text-gray-400 text-sm">Block</p>
+                        <p className="mb-2">{user.studentDetails.block}</p>
+
+                        <p className="text-gray-400 text-sm">Room</p>
+                        <p>{user.studentDetails.room}</p>
+                    </div>
+                )}
+
+                {/* MAINTENANCE DETAILS */}
+                {user.role === "Maintenance" && user.maintenanceDetails && (
+                    <div>
+                        <h2 className="text-lg font-semibold mb-3">Maintenance Details</h2>
+
+                        <p className="text-gray-400 text-sm">Skill</p>
+                        <p className="mb-2">{user.maintenanceDetails.skill}</p>
+
+                        <p className="text-gray-400 text-sm">Phone</p>
+                        <p>{user.maintenanceDetails.phone}</p>
+                    </div>
+                )}
+
+>>>>>>> origin/main
                 {/* WARDEN DETAILS */}
                 {user.role === "Warden" && (
                     <div>
@@ -38,6 +70,18 @@ const Profile = () => {
                         <p>Hostel Management</p>
                     </div>
                 )}
+<<<<<<< HEAD
+=======
+
+                {/* ADMIN DETAILS */}
+                {user.role === "Admin" && (
+                    <div>
+                        <h2 className="text-lg font-semibold mb-3">Admin Access</h2>
+                        <p className="text-gray-400 text-sm">Access Level</p>
+                        <p>System Administrator</p>
+                    </div>
+                )}
+>>>>>>> origin/main
             </div>
         </div>
     );

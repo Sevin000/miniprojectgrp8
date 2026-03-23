@@ -52,8 +52,13 @@ export const Landing: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4 relative z-10"
           >
+<<<<<<< HEAD
             <Button className="px-8 py-4 text-base" onClick={() => navigate('/login')}>Warden Sign In</Button>
             <Button variant="outline" className="px-8 py-4 text-base" onClick={() => navigate('/register')}>Register New Warden</Button>
+=======
+            <Button className="px-8 py-4 text-base" onClick={() => navigate('/login')}>Admin Portal</Button>
+            <Button variant="outline" className="px-8 py-4 text-base" onClick={() => navigate('/register')}>Apply for Access</Button>
+>>>>>>> origin/main
           </motion.div>
         </section>
 
@@ -88,15 +93,15 @@ export const Landing: React.FC = () => {
 
         {/* Workflow */}
         <section className="px-6 py-20 max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-16">How it Works</h2>
+          <h2 className="text-3xl font-bold mb-16">Administrative Workflow</h2>
           <div className="flex flex-col gap-8">
-            <WorkflowStep num="1" title="Student raises complaint" desc="Fill out a simple form with issue details." />
+            <WorkflowStep num="1" title="System Monitoring" desc="View all active hostel complaints in one central dashboard." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="2" title="Warden assigns task" desc="Review and delegate to relevant staff." />
+            <WorkflowStep num="2" title="User Management" desc="Control access for wardens and maintenance personnel." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="3" title="Staff completes work" desc="Update progress and mark as completed." />
+            <WorkflowStep num="3" title="Resource Allocation" desc="Delegate tasks and monitor resolution efficiency." />
             <div className="w-px h-8 bg-white/10 mx-auto" />
-            <WorkflowStep num="4" title="Warden verifies resolution" desc="Final check before resolving the ticket." />
+            <WorkflowStep num="4" title="Strategic Analytics" desc="Identify recurring issues and optimize hostel operations." />
           </div>
         </section>
       </main>

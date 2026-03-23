@@ -19,16 +19,29 @@ export const Register: React.FC = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
+<<<<<<< HEAD
     const payload = {
       name: formData.name,
       email: formData.email,
       password: formData.password,
       role: 'Warden',
+=======
+    // Format data for backend
+    let payload = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      role: 'Admin',
+>>>>>>> origin/main
     };
 
     try {
       await register(payload);
+<<<<<<< HEAD
       navigate('/warden', { replace: true });
+=======
+      navigate('/admin', { replace: true });
+>>>>>>> origin/main
     } catch (err) {
       console.error(err);
       setIsSubmitting(false);
@@ -47,8 +60,13 @@ export const Register: React.FC = () => {
             <div className="w-12 h-12 rounded-xl bg-primaryAccent flex items-center justify-center mx-auto mb-6">
               <span className="text-2xl font-black text-bgMain">W</span>
             </div>
+<<<<<<< HEAD
             <h2 className="text-3xl font-bold mb-2">Warden Registration</h2>
             <p className="text-secondary">Register to manage hostel complaints.</p>
+=======
+            <h2 className="text-3xl font-bold mb-2">Create Admin Account</h2>
+            <p className="text-secondary">Join the HCMS platform to manage hostel services.</p>
+>>>>>>> origin/main
           </div>
 
           {error && (
@@ -57,7 +75,11 @@ export const Register: React.FC = () => {
             </div>
           )}
 
+<<<<<<< HEAD
           <form onSubmit={handleSubmit} className="space-y-6">
+=======
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+>>>>>>> origin/main
             <Input
               label="Full Name"
               placeholder="Warden Name"
@@ -69,12 +91,17 @@ export const Register: React.FC = () => {
             <Input
               label="Email Address"
               type="email"
+<<<<<<< HEAD
               placeholder="warden@university.edu"
+=======
+              placeholder="admin@university.edu"
+>>>>>>> origin/main
               required
               value={formData.email}
               onChange={e => setFormData({ ...formData, email: e.target.value })}
             />
 
+<<<<<<< HEAD
             <Input
               label="Password"
               type="password"
@@ -87,6 +114,24 @@ export const Register: React.FC = () => {
             <Button fullWidth type="submit" className="py-4 shadow-gold mt-4" disabled={isSubmitting}>
               {isSubmitting ? 'Registering...' : 'Register'}
             </Button>
+=======
+            <div className="md:col-span-2">
+              <Input
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                required
+                value={formData.password}
+                onChange={e => setFormData({ ...formData, password: e.target.value })}
+              />
+            </div>
+
+            <div className="md:col-span-2 mt-4">
+              <Button fullWidth type="submit" className="py-4 shadow-gold" disabled={isSubmitting}>
+                {isSubmitting ? 'Creating Account...' : 'Create Admin Account'}
+              </Button>
+            </div>
+>>>>>>> origin/main
           </form>
 
           <div className="mt-8 text-center text-secondary text-sm">

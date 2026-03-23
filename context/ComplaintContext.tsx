@@ -28,8 +28,14 @@ export const ComplaintProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     setLoading(true);
     try {
+<<<<<<< HEAD
       // Warden uses /complaints
       const res = await api.get('/complaints');
+=======
+      let endpoint = '/complaints';
+
+      const res = await api.get(endpoint);
+>>>>>>> origin/main
       setComplaints(res.data);
       setError(null);
     } catch (err: any) {
