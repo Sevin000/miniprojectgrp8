@@ -36,7 +36,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   };
 
   const menuItems = [
-    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: user?.role ? `/${user.role.toLowerCase()}` : '/login' },
+    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: `/${user?.role.toLowerCase()}` },
     { name: 'New Complaint', icon: <PlusCircle size={20} />, path: '/new-complaint', roles: ['Student'] },
     { name: 'My Complaints', icon: <ClipboardList size={20} />, path: '/my-complaints', roles: ['Student'] },
     { name: 'Assigned Tasks', icon: <Wrench size={20} />, path: '/assigned-tasks', roles: ['Maintenance'] },
@@ -153,18 +153,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primaryAccent rounded-full border-2 border-surface"></span>
             </button>
 
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0 flex items-center justify-center">
-              {user?.profileImage ? (
-                <img
-                  src={`http://localhost:5000${user.profileImage}`}
-                  alt="avatar"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-blue-500 text-white font-bold">
-                  {user?.name?.charAt(0).toUpperCase()}
-                </div>
-              )}
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0">
+              <img src={user?.avatar} alt="Avatar" className="w-full h-full object-cover" />
             </div>
           </div>
         </header>

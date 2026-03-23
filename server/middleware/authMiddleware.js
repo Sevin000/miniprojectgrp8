@@ -1,6 +1,8 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+const mongoose = require('mongoose');
+
 const protect = async (req, res, next) => {
     let token;
 
@@ -15,8 +17,15 @@ const protect = async (req, res, next) => {
             // Verify token
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-            // Get user from the token
-            req.user = await User.findById(decoded.id).select('-password');
+            if (mongoose.connection.readyState !== 1) {
+                const { mockUsers } = require('../controllers/authController');
+                req.user = mockUsers.find(u => String(u.id) === String(decoded.id));
+            } else {
+                // Get user from the token
+                req.user = await User.findById(decoded.id).select('-password');
+            }
+
+            if (!req.user) throw new Error('User not found');
 
             next();
         } catch (error) {

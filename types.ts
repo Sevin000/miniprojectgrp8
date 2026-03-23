@@ -10,17 +10,11 @@ export interface User {
   name: string;
   email: string;
   role: Role;
-  studentDetails?: {
-    registerNumber: string;
-    block: string;
-    room: string;
-  };
-  maintenanceDetails?: {
-    skill: string;
-    phone: string;
-  };
+  skill?: string; // Specialization for maintenance staff
+  registerNumber?: string;
+  block?: string;
+  room?: string;
   avatar?: string;
-  token?: string;
 }
 
 export interface TimelineEvent {

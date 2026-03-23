@@ -1,5 +1,9 @@
+const mongoose = require('mongoose');
 const Complaint = require('../models/Complaint');
 const User = require('../models/User');
+
+let mockComplaints = [];
+let mockComplaintId = 1;
 
 // @desc    Create a new complaint
 // @route   POST /api/complaints
@@ -13,6 +17,22 @@ const createComplaint = async (req, res) => {
 
     if (category.includes('Other') && description.trim().length < 10) {
         return res.status(400).json({ message: 'Please provide a detailed description for category "Other"' });
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+        const newComplaint = {
+            id: String(mockComplaintId),
+            _id: String(mockComplaintId),
+            student: req.user.id,
+            studentName: req.user.name,
+            title, description, category, priority, room, block,
+            timeline: [{ status: 'Pending', note: 'Complaint submitted', updatedBy: req.user.name }],
+            status: 'Pending',
+            createdAt: new Date().toISOString()
+        };
+        mockComplaintId++;
+        mockComplaints.push(newComplaint);
+        return res.status(201).json(newComplaint);
     }
 
     const complaint = await Complaint.create({
@@ -38,6 +58,10 @@ const createComplaint = async (req, res) => {
 // @route   GET /api/complaints/my
 // @access  Private (Student)
 const getMyComplaints = async (req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+        const myComplaints = mockComplaints.filter(c => String(c.student) === String(req.user.id));
+        return res.status(200).json(myComplaints.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+    }
     const complaints = await Complaint.find({ student: req.user.id }).sort({ createdAt: -1 });
     res.status(200).json(complaints);
 };

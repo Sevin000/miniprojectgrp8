@@ -12,7 +12,7 @@ export const MaintenanceDashboard: React.FC = () => {
   const [selectedTask, setSelectedTask] = useState<Complaint | null>(null);
   const [workNote, setWorkNote] = useState('');
 
-  // Maintenance staff only receive their  assigned tasks from the server, 
+  // Maintenance staff only receive their assigned tasks from the server, 
   // so we can use the complaints array directly.
   const myTasks = complaints;
 
@@ -60,23 +60,10 @@ export const MaintenanceDashboard: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-white/5">
               {myTasks.map((t) => (
-                <tr
-                  key={t.id}
-                  className={`hover:bg-white/[0.02] group transition-all duration-200 ${t.priority === 'High'
-                    ? 'border-l-4 border-red-500'
-                    : t.priority === 'Medium'
-                      ? 'border-l-4 border-yellow-500'
-                      : 'border-l-4 border-green-500/40'
-                    }`}
-                >
+                <tr key={t.id} className="hover:bg-white/[0.02] group">
                   <td className="px-6 py-4">
                     <div className="font-bold text-white group-hover:text-primaryAccent transition-colors">{t.title}</div>
-                    <div className="text-[10px] text-tertiary font-mono uppercase mt-1">
-                      {t.id} • {t.category}
-                    </div>
-                    <div className="text-[10px] text-primaryAccent/70 font-bold uppercase mt-0.5">
-                      Student: {t.studentName || 'Unknown'}
-                    </div>
+                    <div className="text-[10px] text-tertiary font-mono uppercase mt-1">{t.id} • {t.category}</div>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 text-sm font-bold text-secondary">
