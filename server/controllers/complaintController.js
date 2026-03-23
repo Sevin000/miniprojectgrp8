@@ -47,7 +47,7 @@ const getMyComplaints = async (req, res) => {
 // @access  Private (Warden, Admin)
 const getAllComplaints = async (req, res) => {
     const complaints = await Complaint.find()
-        .populate('student', 'name email studentDetails')
+        .populate('student', 'name email room block')
         .populate('assignedStaff', 'name')
         .populate('assignedWarden', 'name')
         .sort({ createdAt: -1 });
@@ -105,10 +105,8 @@ const updateStatus = async (req, res) => {
     }
 
     // Verification: only assigned staff or warden can update
-    if (req.user.role === 'Maintenance') {
-        if (!complaint.assignedStaff || complaint.assignedStaff.toString() !== req.user.id) {
-            return res.status(401).json({ message: 'Not authorized to update this complaint' });
-        }
+    if (req.user.role === 'Maintenance' && complaint.assignedStaff.toString() !== req.user.id) {
+        return res.status(401).json({ message: 'Not authorized to update this complaint' });
     }
 
     complaint.status = status;

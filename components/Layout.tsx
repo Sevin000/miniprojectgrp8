@@ -36,8 +36,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   };
 
   const menuItems = [
-    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/maintenance' },
+    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: user?.role ? `/${user.role.toLowerCase()}` : '/login' },
+    { name: 'New Complaint', icon: <PlusCircle size={20} />, path: '/new-complaint', roles: ['Student'] },
+    { name: 'My Complaints', icon: <ClipboardList size={20} />, path: '/my-complaints', roles: ['Student'] },
     { name: 'Assigned Tasks', icon: <Wrench size={20} />, path: '/assigned-tasks', roles: ['Maintenance'] },
+    { name: 'Management', icon: <ShieldAlert size={20} />, path: '/warden-panel', roles: ['Warden'] },
+    { name: 'Analytics', icon: <BarChart3 size={20} />, path: '/admin-panel', roles: ['Admin'] },
+    { name: 'Users', icon: <Users size={20} />, path: '/user-management', roles: ['Admin'] },
     { name: 'Profile', icon: <UserCircle size={20} />, path: '/profile' },
   ].filter(item => !item.roles || item.roles.includes(user?.role || ''));
 
