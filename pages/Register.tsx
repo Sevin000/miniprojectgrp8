@@ -9,34 +9,39 @@ export const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register, error } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [role, setRole] = useState<'Student' | 'Warden' | 'Maintenance' | 'Admin'>('Student');
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
-    registerNumber: '',
-    block: '',
-    room: '',
-    skill: '',
-    phone: ''
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
+<<<<<<< HEAD
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      role: 'Warden',
+=======
     // Format data for backend
     let payload = {
       name: formData.name,
       email: formData.email,
       password: formData.password,
       role: 'Admin',
+>>>>>>> origin/main
     };
 
     try {
       await register(payload);
+<<<<<<< HEAD
+      navigate('/warden', { replace: true });
+=======
       navigate('/admin', { replace: true });
+>>>>>>> origin/main
     } catch (err) {
       console.error(err);
       setIsSubmitting(false);
@@ -48,15 +53,20 @@ export const Register: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-2xl bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
+        className="w-full max-w-md bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
       >
         <div className="p-8 md:p-12">
           <div className="mb-10 text-center">
             <div className="w-12 h-12 rounded-xl bg-primaryAccent flex items-center justify-center mx-auto mb-6">
-              <span className="text-2xl font-black text-bgMain">H</span>
+              <span className="text-2xl font-black text-bgMain">W</span>
             </div>
+<<<<<<< HEAD
+            <h2 className="text-3xl font-bold mb-2">Warden Registration</h2>
+            <p className="text-secondary">Register to manage hostel complaints.</p>
+=======
             <h2 className="text-3xl font-bold mb-2">Create Admin Account</h2>
             <p className="text-secondary">Join the HCMS platform to manage hostel services.</p>
+>>>>>>> origin/main
           </div>
 
           {error && (
@@ -65,10 +75,14 @@ export const Register: React.FC = () => {
             </div>
           )}
 
+<<<<<<< HEAD
+          <form onSubmit={handleSubmit} className="space-y-6">
+=======
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+>>>>>>> origin/main
             <Input
               label="Full Name"
-              placeholder="John Doe"
+              placeholder="Warden Name"
               required
               value={formData.name}
               onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -77,12 +91,30 @@ export const Register: React.FC = () => {
             <Input
               label="Email Address"
               type="email"
+<<<<<<< HEAD
+              placeholder="warden@university.edu"
+=======
               placeholder="admin@university.edu"
+>>>>>>> origin/main
               required
               value={formData.email}
               onChange={e => setFormData({ ...formData, email: e.target.value })}
             />
 
+<<<<<<< HEAD
+            <Input
+              label="Password"
+              type="password"
+              placeholder="••••••••"
+              required
+              value={formData.password}
+              onChange={e => setFormData({ ...formData, password: e.target.value })}
+            />
+
+            <Button fullWidth type="submit" className="py-4 shadow-gold mt-4" disabled={isSubmitting}>
+              {isSubmitting ? 'Registering...' : 'Register'}
+            </Button>
+=======
             <div className="md:col-span-2">
               <Input
                 label="Password"
@@ -99,6 +131,7 @@ export const Register: React.FC = () => {
                 {isSubmitting ? 'Creating Account...' : 'Create Admin Account'}
               </Button>
             </div>
+>>>>>>> origin/main
           </form>
 
           <div className="mt-8 text-center text-secondary text-sm">
@@ -109,3 +142,4 @@ export const Register: React.FC = () => {
     </div>
   );
 };
+

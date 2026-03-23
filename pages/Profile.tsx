@@ -30,6 +30,8 @@ const Profile = () => {
                 {/* Divider */}
                 <div className="border-t border-gray-800 my-4"></div>
 
+<<<<<<< HEAD
+=======
                 {/* STUDENT DETAILS */}
                 {user.role === "Student" && user.studentDetails && (
                     <div>
@@ -59,6 +61,7 @@ const Profile = () => {
                     </div>
                 )}
 
+>>>>>>> origin/main
                 {/* WARDEN DETAILS */}
                 {user.role === "Warden" && (
                     <div>
@@ -67,6 +70,8 @@ const Profile = () => {
                         <p>Hostel Management</p>
                     </div>
                 )}
+<<<<<<< HEAD
+=======
 
                 {/* ADMIN DETAILS */}
                 {user.role === "Admin" && (
@@ -76,6 +81,7 @@ const Profile = () => {
                         <p>System Administrator</p>
                     </div>
                 )}
+>>>>>>> origin/main
             </div>
         </div>
     );

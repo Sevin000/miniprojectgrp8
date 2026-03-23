@@ -52,8 +52,13 @@ export const Landing: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4 relative z-10"
           >
+<<<<<<< HEAD
+            <Button className="px-8 py-4 text-base" onClick={() => navigate('/login')}>Warden Sign In</Button>
+            <Button variant="outline" className="px-8 py-4 text-base" onClick={() => navigate('/register')}>Register New Warden</Button>
+=======
             <Button className="px-8 py-4 text-base" onClick={() => navigate('/login')}>Admin Portal</Button>
             <Button variant="outline" className="px-8 py-4 text-base" onClick={() => navigate('/register')}>Apply for Access</Button>
+>>>>>>> origin/main
           </motion.div>
         </section>
 

@@ -5,17 +5,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import {
   LayoutDashboard,
+<<<<<<< HEAD
+  ShieldAlert,
+=======
   ClipboardList,
   ShieldAlert,
   Wrench,
+>>>>>>> origin/main
   UserCircle,
   LogOut,
   Menu,
   X,
+<<<<<<< HEAD
+  Bell
+=======
   Bell,
   PlusCircle,
   BarChart3,
   Users
+>>>>>>> origin/main
 } from 'lucide-react';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -36,11 +44,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   };
 
   const menuItems = [
+<<<<<<< HEAD
+    { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/warden' },
+    { name: 'Management', icon: <ShieldAlert size={20} />, path: '/warden-panel' },
+=======
     { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/admin' },
     { name: 'Analytics', icon: <BarChart3 size={20} />, path: '/admin-panel', roles: ['Admin'] },
     { name: 'Users', icon: <Users size={20} />, path: '/user-management', roles: ['Admin'] },
+>>>>>>> origin/main
     { name: 'Profile', icon: <UserCircle size={20} />, path: '/profile' },
-  ].filter(item => !item.roles || item.roles.includes(user?.role || ''));
+  ];
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
